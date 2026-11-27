@@ -1,0 +1,731 @@
+{
+ "_notes": {
+  "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf); held for review (a-c.pdf, which are password-protected; a-e.jpg, personal photos; mp3_file_list.txt, on_mania_01.mp3 and its transcript).",
+  "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
+  "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo."
+ },
+ "exclude": [
+  ".well-known/*",
+  "CNAME",
+  "README",
+  "_config.yml",
+  "robots.txt",
+  "sitemap.xml",
+  "sitemap/*",
+  "make_sitemap.py",
+  "sitemap_sources.json",
+  "csv_to_json.py",
+  "css/*",
+  "js/*",
+  "fonts/*",
+  "favicon.ico",
+  "*_dark.png",
+  "*_light.png",
+  "rg_logo*.png",
+  "icon_credits.txt",
+  "d3.layout.cloud.js",
+  "ghost.html",
+  "j.html",
+  "h.svg",
+  "augury",
+  "deepchef_1_t06_2048char.html",
+  "Goodwin_Resume_Apr2010.pdf",
+  "resume.pdf",
+  "space_weapons.pdf",
+  "mp3_file_list.txt",
+  "on_mania_01.mp3",
+  "on_mania_01.mp3.transcription.txt",
+  "a.pdf",
+  "b.pdf",
+  "c.pdf",
+  "a.jpg",
+  "b.jpg",
+  "c.jpg",
+  "d.jpg",
+  "e.jpg"
+ ],
+ "labels": {
+  "yeti/index.html": {
+   "title": "The Kandahar Yeti",
+   "section": "projects",
+   "year": 2026
+  },
+  "10000sonnets.pdf": {
+   "title": "Ten Thousand Sonnets",
+   "section": "writing",
+   "year": 2014
+  },
+  "RossGoodwin_NaNoGenMo_v1.pdf": {
+   "title": "I Used To Rule The World (NaNoGenMo)",
+   "section": "writing",
+   "year": 2014
+  },
+  "infinite_splendour.pdf": {
+   "title": "Infinite Splendour",
+   "section": "writing",
+   "year": 2014
+  },
+  "parallel_synchronized_randomness.pdf": {
+   "title": "Parallel Synchronized Randomness",
+   "section": "writing",
+   "year": 2014
+  },
+  "tricks_of_the_trade.pdf": {
+   "title": "Tricks of the Trade",
+   "section": "writing",
+   "year": 2014
+  },
+  "Alfonzo_Donatello_and_the_Data_Gonzo_Manifesto.pdf": {
+   "title": "Alfonzo Donatello and the Data Gonzo Manifesto",
+   "section": "writing",
+   "year": 2014
+  },
+  "Generation_generate_in_general.pdf": {
+   "title": "Generation generate, in general",
+   "section": "writing",
+   "year": 2014
+  },
+  "Quick_Jest.pdf": {
+   "title": "Quick Jest",
+   "section": "writing",
+   "year": 2014
+  },
+  "the_interrogators.pdf": {
+   "title": "The Interrogators",
+   "section": "writing",
+   "year": 2014
+  },
+  "virus.pdf": {
+   "title": "virus crescit in spiritum",
+   "section": "writing",
+   "year": 2014
+  },
+  "fourohfour.pdf": {
+   "title": "Four Oh Four",
+   "section": "writing",
+   "year": 2015
+  },
+  "InTheBeginning.pdf": {
+   "title": "In the Beginning (screenplay by Jetson)",
+   "section": "writing",
+   "year": 2016
+  },
+  "SunspringFinal.pdf": {
+   "title": "Sunspring (screenplay)",
+   "section": "writing",
+   "year": 2016
+  },
+  "wordcar.pdf": {
+   "title": "WORDCAR",
+   "section": "writing",
+   "year": 2017
+  },
+  "electric_flow_v0.pdf": {
+   "title": "Electric Flow, v0",
+   "section": "writing",
+   "year": 2019
+  },
+  "GhostFlights.pdf": {
+   "title": "Ghost Flights",
+   "section": "writing",
+   "year": 2019
+  },
+  "haunted.pdf": {
+   "title": "Haunted Page, v0.1",
+   "section": "writing",
+   "year": 2023
+  },
+  "1theRoad_PressKit.pdf": {
+   "title": "1 the Road, press kit",
+   "section": "press",
+   "year": 2018
+  },
+  "HFD_20181110_1theRoad.pdf": {
+   "title": "Het Financieele Dagblad on 1 the Road",
+   "section": "press",
+   "year": 2018
+  },
+  "TheArtNewspaper_1theRoad.jpg": {
+   "title": "The Art Newspaper on 1 the Road",
+   "section": "press",
+   "year": 2018
+  },
+  "RossGoodwin_IrishTimes.jpg": {
+   "title": "The Irish Times",
+   "section": "press",
+   "year": 2016
+  },
+  "kenricTweet.pdf": {
+   "title": "Cross-stitch pattern of a tweet by Kenric McDowell",
+   "section": "images",
+   "year": 2020
+  },
+  "CV_RossGoodwin_Jan2015.pdf": {
+   "title": "CV, January 2015",
+   "section": "cv",
+   "year": 2015
+  },
+  "CV_RossGoodwin_Mar2016.pdf": {
+   "title": "CV, March 2016",
+   "section": "cv",
+   "year": 2016
+  },
+  "monolog_privacy_policy.htm": {
+   "title": "Monolog privacy policy",
+   "section": "text",
+   "year": 2016
+  },
+  "deepchef_1.0_t0.6_2048char.html": {
+   "title": "DeepChef sample output",
+   "section": "text",
+   "year": 2017
+  },
+  "augury.zip": {
+   "title": "augury (zip of text files)",
+   "section": "text",
+   "year": 2023
+  },
+  "ai.txt": {
+   "title": "ai.txt (words containing \"ai\")",
+   "section": "text",
+   "year": 2026
+  },
+  "wordcar_curated.txt": {
+   "title": "WORDCAR, curated text",
+   "section": "text",
+   "year": 2017
+  },
+  "dfw_seuss.txt": {
+   "title": "dfw_seuss.txt",
+   "section": "text",
+   "year": 2015
+  },
+  "faulkner_wasteland.txt": {
+   "title": "faulkner_wasteland.txt",
+   "section": "text",
+   "year": 2015
+  },
+  "1000questions.txt": {
+   "title": "1000 questions",
+   "section": "text",
+   "year": 2016
+  }
+ },
+ "pages": [
+  {
+   "path": "tamerlane-chess/",
+   "title": "Full Tamerlane Chess",
+   "lastmod": "2026-10-23T22:06:58-07:00",
+   "year": 2026,
+   "section": "projects"
+  },
+  {
+   "path": "google-accountability/",
+   "title": "Google Accountability",
+   "lastmod": "2026-11-27T21:32:11+00:00",
+   "year": 2026,
+   "section": "projects"
+  },
+  {
+   "path": "vonnegut/",
+   "title": "So it goes.",
+   "lastmod": "2015-10-08T20:47:16-04:00",
+   "year": 2015,
+   "section": "projects"
+  },
+  {
+   "path": "blackhole/",
+   "title": "Black Holes",
+   "lastmod": "2016-02-11T19:20:11-05:00",
+   "year": 2016,
+   "section": "projects"
+  },
+  {
+   "path": "dickfractal/",
+   "title": "Dick Fractal",
+   "lastmod": "2018-12-10T15:24:19-08:00",
+   "year": 2018,
+   "section": "projects"
+  },
+  {
+   "path": "3/",
+   "title": "Rules of Three (Taper #3)",
+   "lastmod": "2019-03-01T18:32:36-08:00",
+   "year": 2019,
+   "section": "projects"
+  },
+  {
+   "path": "IamA-Proof/",
+   "title": "Hello, world. (IamA Proof)",
+   "lastmod": "2020-09-17T13:33:44-07:00",
+   "year": 2020,
+   "section": "projects"
+  },
+  {
+   "path": "cv/",
+   "title": "CV",
+   "lastmod": "2020-07-12T00:13:04-07:00",
+   "year": 2020,
+   "section": "cv"
+  },
+  {
+   "path": "annotator/",
+   "title": "Text annotation interface",
+   "lastmod": "2017-09-18T00:38:51-04:00",
+   "year": 2017,
+   "section": "projects"
+  },
+  {
+   "path": "narratedreality/",
+   "title": "Narrated Reality",
+   "lastmod": "2021-09-22T07:02:22-07:00",
+   "year": 2016,
+   "section": "projects"
+  },
+  {
+   "path": "codeshakespeare/",
+   "title": "ITP Code Poetry Slam",
+   "lastmod": "2019-09-05T00:53:43-07:00",
+   "year": 2019,
+   "section": "projects"
+  },
+  {
+   "path": "clock/",
+   "title": "Text Clock",
+   "lastmod": "2014-12-25T14:16:52-05:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "itpbot/",
+   "title": "Itpbot",
+   "lastmod": "2015-08-14T21:29:18-07:00",
+   "year": 2015,
+   "section": "projects"
+  },
+  {
+   "path": "metermap/",
+   "title": "MeterMap",
+   "lastmod": "2015-08-17T18:24:25-07:00",
+   "year": 2015,
+   "section": "projects"
+  },
+  {
+   "path": "trumpocalypse/",
+   "title": "Songs for the Trumpocalypse",
+   "lastmod": "2016-02-08T02:17:16-05:00",
+   "year": 2016,
+   "section": "projects"
+  },
+  {
+   "path": "sonnetizer/",
+   "title": "Sonnetizer",
+   "lastmod": "2014-05-27T17:58:28-07:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "wikipoet/",
+   "title": "Wikipoet",
+   "lastmod": "2014-05-27T17:56:29-07:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "hmap/",
+   "title": "Hmap",
+   "lastmod": "2014-06-12T19:31:26-07:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "followcreatives/",
+   "title": "FollowCreatives",
+   "lastmod": "2014-06-14T12:49:37-07:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "ficgen/",
+   "title": "FicGen",
+   "lastmod": "2014-11-29T23:20:13-05:00",
+   "year": 2014,
+   "section": "projects"
+  },
+  {
+   "path": "www.thehypertext.com/",
+   "title": "The Hypertext, home page",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2016,
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/08/31/hmap/",
+   "title": "Hmap",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-08-31",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/08/31/poetizer/",
+   "title": "Poetizer",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-08-31",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/02/more-poetizer-output/",
+   "title": "More Poetizer Output",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-02",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/04/wikipoet/",
+   "title": "Wikipoet",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-04",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/07/primitive-fractal/",
+   "title": "Primitive Fractal",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-07",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/09/interaction/",
+   "title": "Thoughts on Interaction",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/13/mechanical-turks-ghost/",
+   "title": "The Mechanical Turk’s Ghost",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-13",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/14/primitive-fractal-part-ii/",
+   "title": "Primitive Fractal, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-14",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/09/29/general-update/",
+   "title": "General Update",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-09-29",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/10/06/trillion-year-clock/",
+   "title": "Trillion Year Clock",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-10-06",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/10/19/the-mechanical-turks-ghost-part-iii/",
+   "title": "The Mechanical Turk’s Ghost, Part III",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-10-19",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/10/25/scary-maze-game/",
+   "title": "Scary Maze Game",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-10-25",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/10/29/stenographer-gloves-a-forest-of-files/",
+   "title": "Stenographer Gloves & A Forest of Files",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-10-29",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/11/01/edge-finder/",
+   "title": "Edge Finder",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-11-01",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/11/11/fiction-generator/",
+   "title": "Fiction Generator",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-11-11",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/11/18/the-mechanical-turks-ghost-part-iv/",
+   "title": "The Mechanical Turk’s Ghost, Part IV",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-11-18",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/11/20/fiction-generator-part-ii/",
+   "title": "Fiction Generator, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-11-20",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/11/20/stenogloves-part-ii/",
+   "title": "Stenogloves, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-11-20",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/12/09/fiction-generator-part-iii/",
+   "title": "Fiction Generator, Part III",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-12-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/12/09/itp-code-poetry-slam-2014/",
+   "title": "ITP Code Poetry Slam",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-12-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/12/09/stenogloves-part-iii/",
+   "title": "Stenogloves, Part III",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-12-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2014/12/21/fiction-generator-part-iv/",
+   "title": "Fiction Generator, Part IV",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2014,
+   "date": "2014-12-21",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/01/05/the-mechanical-turks-ghost-part-v/",
+   "title": "The Mechanical Turk’s Ghost, Part V",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-01-05",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/02/19/dr-gonzo/",
+   "title": "Dr. Gonzo",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-02-19",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/02/21/invisible-salesman/",
+   "title": "Traveler’s Lamp",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-02-21",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/03/10/gutenflag/",
+   "title": "GutenFlag",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-03-10",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/04/11/text-clock/",
+   "title": "Text Clock",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-04-11",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/04/11/word-camera/",
+   "title": "word.camera",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-04-11",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/05/08/travelers-lamp-part-ii/",
+   "title": "Traveler’s Lamp, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-05-08",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/05/08/word-camera-part-ii/",
+   "title": "word.camera, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-05-08",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/09/09/author-cameras/",
+   "title": "Author Cameras",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-09-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/09/09/summer-projects/",
+   "title": "Summer Projects",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-09-09",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/09/14/doodle/",
+   "title": "Doodle",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-09-14",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/09/14/sound-camera/",
+   "title": "Sound Camera",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-09-14",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/09/17/candidate-image-explorer/",
+   "title": "Candidate Image Explorer",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-09-17",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/10/06/so-it-goes/",
+   "title": "So it goes.",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-10-06",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/10/06/sound-camera-part-ii/",
+   "title": "Sound Camera, Part II",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-10-06",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/10/21/sound-camera-part-iii/",
+   "title": "Sound Camera, Part III",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-10-21",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/10/27/artificial-intelligence/",
+   "title": "artificial intelligence",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-10-27",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/10/28/run-length-encoding-algorithm/",
+   "title": "Run-length encoding algorithm",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-10-28",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/11/24/word-camera-exhibition/",
+   "title": "word.camera exhibition",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-11-24",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/12/01/novel-camera/",
+   "title": "novel camera",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-12-01",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/2015/12/10/netflix-for-robots/",
+   "title": "Netflix for Robots",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "year": 2015,
+   "date": "2015-12-10",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/category/fall-2014/",
+   "title": "Category: Fall 2014",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/category/fall-2015/",
+   "title": "Category: Fall 2015",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/category/spring-2015/",
+   "title": "Category: Spring 2015",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "section": "hypertext"
+  },
+  {
+   "path": "www.thehypertext.com/category/uncategorized/",
+   "title": "Category: Uncategorized",
+   "lastmod": "2021-08-30T21:42:22-07:00",
+   "section": "hypertext"
+  }
+ ]
+}
