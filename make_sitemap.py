@@ -96,6 +96,7 @@ def collect():
             "section": label.get("section", BY_EXTENSION.get(ext, "text")),
             "year": label.get("year", first_year(f)),
             "lastmod": last_commit(f),
+            "desc": label.get("desc", ""),
             "file": None if is_page else f"{ext.upper() or 'file'}, {size_label(os.path.getsize(f))}",
         })
 
@@ -106,6 +107,7 @@ def collect():
     entries.append({
         "path": "sitemap/", "title": "Site map", "section": None,
         "year": None, "lastmod": stamp, "file": None,
+        "desc": "This page: every page and file on rossgoodwin.com, with a line on each.",
     })
     return entries
 
@@ -113,13 +115,18 @@ def collect():
 def write_xml(entries):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        f'        xmlns:rg="{BASE}sitemap/#labels">',
+        "  <!-- rg:title and rg:description label each URL in plain words."
+        " Search engines ignore them; any reader is welcome to use them. -->",
     ]
     for e in sorted(entries, key=lambda e: (e["path"] != "", e["path"].lower())):
         lines += [
             "  <url>",
             f"    <loc>{escape(BASE + quote(e['path']))}</loc>",
             f"    <lastmod>{e['lastmod']}</lastmod>",
+            f"    <rg:title>{escape(e['title'])}</rg:title>",
+            *([f"    <rg:description>{escape(e['desc'])}</rg:description>"] if e.get("desc") else []),
             "  </url>",
         ]
     lines.append("</urlset>")
@@ -137,7 +144,8 @@ def item(e):
     if e.get("file"):
         meta.append(e["file"])
     meta_html = f' <span class="meta">{html.escape(" · ".join(meta))}</span>' if meta else ""
-    return f'<li><a href="{href}">{html.escape(e["title"])}</a>{meta_html}</li>'
+    desc_html = f'<div class="desc">{html.escape(e["desc"])}</div>' if e.get("desc") else ""
+    return f'<li><a href="{href}">{html.escape(e["title"])}</a>{meta_html}{desc_html}</li>'
 
 
 def write_page(entries):
@@ -203,6 +211,8 @@ ul {{ list-style: none; margin: 0; padding: 0; }}
 li {{ padding: 6px 0; border-top: 1px solid #EEE; }}
 li:first-child {{ border-top: 0; }}
 .meta {{ color: #888; font-size: 12px; white-space: nowrap; margin-left: 6px; }}
+.desc {{ color: #555; font-size: 13px; margin-top: 2px; }}
+li {{ padding: 9px 0; }}
 footer {{ font-size: 13px; color: #777; margin-top: 8px; }}
 </style>
 </head>
@@ -211,7 +221,7 @@ footer {{ font-size: 13px; color: #777; margin-top: 8px; }}
 <header>
 <a class="home" href="/">rossgoodwin.com</a>
 <h1>Site map</h1>
-<p>Every page and file on this site, {total} in all.</p>
+<p>Every page and file on this site, {total} in all, with a line on what each one holds.</p>
 </header>
 
 {body}
