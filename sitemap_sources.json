@@ -315,6 +315,12 @@
    "title": "Beat 4 of 4",
    "section": 2019,
    "desc": "An untitled audio track, one of four."
+  },
+  "gemini_bible.txt": {
+   "title": "Gemini Bible",
+   "section": "text",
+   "year": 2026,
+   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin."
   }
  },
  "pages": [
