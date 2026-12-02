@@ -320,7 +320,7 @@
    "title": "Gemini Bible",
    "section": "text",
    "year": 2026,
-   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1001.",
+   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version.",
    "xml_desc": true
   },
   "Gemini Bible.html": {
