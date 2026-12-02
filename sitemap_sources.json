@@ -323,10 +323,10 @@
    "desc": "The rules document Gemini reads before every conversation with Ross Goodwin."
   },
   "Gemini Bible.html": {
-   "title": "Gemini Bible (page)",
+   "title": "Gemini Bible",
    "section": "text",
    "year": 2026,
-   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as a web page."
+   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin."
   }
  },
  "pages": [
