@@ -115,18 +115,17 @@ def collect():
 def write_xml(entries):
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-        f'        xmlns:rg="{BASE}sitemap/#labels">',
-        "  <!-- rg:title and rg:description label each URL in plain words."
-        " Search engines ignore them; any reader is welcome to use them. -->",
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        # Google Search Console rejects any tag outside the sitemap schema
+        # (custom namespaces included), so the plain-words labels live on
+        # /sitemap/ instead of in this file.
+        f"  <!-- Every URL here is labeled in plain words at {BASE}sitemap/ -->",
     ]
     for e in sorted(entries, key=lambda e: (e["path"] != "", e["path"].lower())):
         lines += [
             "  <url>",
             f"    <loc>{escape(BASE + quote(e['path']))}</loc>",
             f"    <lastmod>{e['lastmod']}</lastmod>",
-            f"    <rg:title>{escape(e['title'])}</rg:title>",
-            *([f"    <rg:description>{escape(e['desc'])}</rg:description>"] if e.get("desc") else []),
             "  </url>",
         ]
     lines.append("</urlset>")
