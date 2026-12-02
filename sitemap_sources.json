@@ -3,7 +3,7 @@
   "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf, RFO_Ad.pdf); held for review (a-c.pdf and augury.zip, password-protected; a-e.jpg and living_room_360.jpg, personal photos; mp3_file_list.txt; on_mania_01.mp3 and its transcript).",
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
   "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo.",
-  "desc": "Every entry carries a one-line desc. It shows on /sitemap/ and goes into sitemap.xml as rg:description."
+  "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags."
  },
  "exclude": [
   ".well-known/*",
@@ -320,13 +320,15 @@
    "title": "Gemini Bible",
    "section": "text",
    "year": 2026,
-   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin."
+   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1001.",
+   "xml_desc": true
   },
   "Gemini Bible.html": {
    "title": "Gemini Bible",
    "section": "text",
    "year": 2026,
-   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin."
+   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as a formatted page, Rules 0 through 1003. Rule 1002 holds Grok's outside reading of the document; Rule 1003 notes the three models now gathered around it. Links a YAML copy in Google Drive.",
+   "xml_desc": true
   }
  },
  "pages": [

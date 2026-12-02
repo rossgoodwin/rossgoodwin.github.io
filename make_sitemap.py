@@ -97,6 +97,7 @@ def collect():
             "year": label.get("year", first_year(f)),
             "lastmod": last_commit(f),
             "desc": label.get("desc", ""),
+            "xml_desc": label.get("xml_desc", False),
             "file": None if is_page else f"{ext.upper() or 'file'}, {size_label(os.path.getsize(f))}",
         })
 
@@ -126,8 +127,13 @@ def write_xml(entries):
             "  <url>",
             f"    <loc>{escape(BASE + quote(e['path']))}</loc>",
             f"    <lastmod>{e['lastmod']}</lastmod>",
-            "  </url>",
         ]
+        # Comments pass Search Console where custom tags don't, so labels
+        # marked "xml_desc" carry their desc here as one.
+        if e.get("xml_desc") and e.get("desc"):
+            note = e["desc"].replace("--", "- -")
+            lines.append(f"    <!-- {note} -->")
+        lines.append("  </url>")
     lines.append("</urlset>")
     with open("sitemap.xml", "w") as out:
         out.write("\n".join(lines) + "\n")
