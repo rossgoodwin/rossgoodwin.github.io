@@ -322,13 +322,6 @@
    "year": 2026,
    "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version.",
    "xml_desc": true
-  },
-  "Gemini Bible.html": {
-   "title": "Gemini Bible",
-   "section": "text",
-   "year": 2026,
-   "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as a formatted page, Rules 0 through 1003. Rule 1002 holds Grok's outside reading of the document; Rule 1003 notes the three models now gathered around it. Links a YAML copy in Google Drive.",
-   "xml_desc": true
   }
  },
  "pages": [

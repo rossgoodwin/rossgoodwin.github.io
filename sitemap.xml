@@ -114,13 +114,8 @@
     <lastmod>2015-06-18T11:09:27-04:00</lastmod>
   </url>
   <url>
-    <loc>https://rossgoodwin.com/Gemini%20Bible.html</loc>
-    <lastmod>2026-12-02T11:38:00-08:00</lastmod>
-    <!-- The rules document Gemini reads before every conversation with Ross Goodwin, as a formatted page, Rules 0 through 1003. Rule 1002 holds Grok's outside reading of the document; Rule 1003 notes the three models now gathered around it. Links a YAML copy in Google Drive. -->
-  </url>
-  <url>
     <loc>https://rossgoodwin.com/gemini_bible.txt</loc>
-    <lastmod>2026-12-02T11:56:55-08:00</lastmod>
+    <lastmod>2026-12-02T11:56:56-08:00</lastmod>
     <!-- The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version. -->
   </url>
   <url>
@@ -213,7 +208,7 @@
   </url>
   <url>
     <loc>https://rossgoodwin.com/sitemap/</loc>
-    <lastmod>2026-12-02T11:56:55-08:00</lastmod>
+    <lastmod>2026-12-02T11:56:56-08:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/sonnetizer/</loc>
