@@ -64,6 +64,7 @@
   input[type=email]:focus,
   textarea:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
   .meter { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
   .meter svg { flex: none; }
   button {
@@ -207,7 +208,8 @@
     <form id="form" autocomplete="off">
       <label for="who">Your email</label>
       <input id="who" name="who" type="email" required autocomplete="email"
-        placeholder="So Ross knows it's really you and not an impostor Jack">
+        placeholder="Only Jack knows this one">
+      <p class="hint">This is how Ross tells Jack from everyone else. Ross knows Jack's email. If you're not Jack, you don't, and anything you send goes to the bottom of a pile Ross never reaches. Hello, stranger.</p>
       <label for="prompt" style="margin-top:16px">What would you like to ask the machine?</label>
       <textarea id="prompt" name="prompt" required
         placeholder="Type anything. A human being will read this first, judge it a little, maybe fix your spelling, and then pass it along. Unless it's funnier not to."></textarea>
