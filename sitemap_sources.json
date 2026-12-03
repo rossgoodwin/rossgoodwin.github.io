@@ -1,6 +1,6 @@
 {
  "_notes": {
-  "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf, RFO_Ad.pdf); held for review (a-c.pdf and augury.zip, password-protected; a-e.jpg and living_room_360.jpg, personal photos; mp3_file_list.txt; on_mania_01.mp3 and its transcript); jack/, an unlisted page for a friend.",
+  "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf, RFO_Ad.pdf); held for review (a-c.pdf and augury.zip, password-protected; a-e.jpg and living_room_360.jpg, personal photos; mp3_file_list.txt; on_mania_01.mp3 and its transcript); jack/, an unlisted page for a friend, and _worker/, its email Worker.",
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
   "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo.",
   "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags."
@@ -47,7 +47,8 @@
   "augury.zip",
   "living_room_360.jpg",
   "RFO_Ad.pdf",
-  "jack/*"
+  "jack/*",
+  "_worker/*"
  ],
  "labels": {
   "yeti/index.html": {
