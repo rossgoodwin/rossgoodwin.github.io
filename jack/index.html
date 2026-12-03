@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack's Line to the Machine (via Ross)</title>
+<link href="https://fonts.googleapis.com/css?family=Cousine:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+<style>
+  :root {
+    --ink: #1b1b1b;
+    --paper: #f6f1e4;
+    --red: #c8361d;
+    --blue: #2b4fb3;
+    --muted: #6b665a;
+    --line: #1b1b1b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'Cousine', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 28px 18px 60px;
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  .dept {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  h1 { font-size: 28px; line-height: 1.15; margin: 22px 0 6px; }
+  .sub { margin: 0 0 22px; color: var(--muted); }
+  .pipeline { width: 100%; height: auto; display: block; margin: 6px 0 4px; }
+  .caption { font-size: 12px; color: var(--muted); text-align: center; margin: 0 0 26px; }
+  .card {
+    border: 2px solid var(--line);
+    background: #fffdf6;
+    padding: 18px;
+    box-shadow: 5px 5px 0 var(--line);
+    position: relative;
+  }
+  label { display: block; font-weight: 700; margin-bottom: 8px; }
+  textarea {
+    width: 100%;
+    min-height: 170px;
+    resize: vertical;
+    font: inherit;
+    padding: 12px;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+  .meter { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .meter svg { flex: none; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    background: var(--red);
+    color: #fff;
+    border: 2px solid var(--line);
+    padding: 12px 18px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--line);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--line); }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .fine { font-size: 12px; color: var(--muted); margin-top: 26px; border-top: 1px dashed var(--muted); padding-top: 14px; }
+  .fine ol { padding-left: 20px; margin: 8px 0 0; }
+  .fine li { margin-bottom: 6px; }
+  .status { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0 0; }
+  .stat { border: 2px solid var(--line); padding: 10px; text-align: center; background: #fffdf6; }
+  .stat svg { display: block; margin: 0 auto 6px; }
+  .stat b { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .stat span { font-size: 13px; }
+  @media (max-width: 480px) { .status { grid-template-columns: 1fr; } h1 { font-size: 23px; } }
+
+  /* receipt */
+  #done { display: none; text-align: center; padding: 10px 0 4px; }
+  #done.show { display: block; }
+  #form.hide { display: none; }
+  .stamp { margin: 6px auto 10px; transform-origin: center; }
+  #done.show .stamp { animation: thunk 0.45s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes thunk {
+    0% { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+  }
+  .again { background: var(--paper); color: var(--ink); font-size: 14px; padding: 8px 14px; }
+  .err { color: var(--red); font-size: 13px; margin-top: 10px; min-height: 1em; }
+
+  .spin { animation: spin 3s linear infinite; transform-origin: 20px 20px; }
+  .spinfast { animation: spin 0.7s linear infinite; transform-origin: 20px 20px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bob { animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .spin, .spinfast, .bob, #done.show .stamp { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="dept">
+    <span>Office of Human Prompt Review</span>
+    <span>Form J-1 &middot; Staff: 1</span>
+  </div>
+
+  <h1>Jack's Line to the Machine</h1>
+  <p class="sub">(via Ross)</p>
+
+  <!-- Jack -> Ross (the filter) -> the machine -->
+  <svg class="pipeline" viewBox="0 0 600 260" role="img" aria-labelledby="pipeTitle">
+    <title id="pipeTitle">A small figure labeled Jack hands a note to a very tall figure with a funnel for a head, labeled Ross, which drips a much shorter note into a box labeled The Machine.</title>
+    <g fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- ground -->
+      <line x1="10" y1="236" x2="590" y2="236" stroke-width="2"/>
+
+      <!-- JACK: normal-sized person holding a long scroll -->
+      <circle cx="70" cy="150" r="14" fill="#fffdf6"/>
+      <line x1="70" y1="164" x2="70" y2="200"/>
+      <line x1="70" y1="200" x2="58" y2="234"/>
+      <line x1="70" y1="200" x2="82" y2="234"/>
+      <line x1="70" y1="176" x2="104" y2="166"/>
+      <line x1="70" y1="176" x2="50" y2="190"/>
+      <!-- the long, hopeful prompt -->
+      <g class="bob">
+        <rect x="104" y="128" width="46" height="64" fill="#fffdf6"/>
+        <line x1="110" y1="140" x2="144" y2="140" stroke-width="2"/>
+        <line x1="110" y1="150" x2="144" y2="150" stroke-width="2"/>
+        <line x1="110" y1="160" x2="140" y2="160" stroke-width="2"/>
+        <line x1="110" y1="170" x2="144" y2="170" stroke-width="2"/>
+        <line x1="110" y1="180" x2="130" y2="180" stroke-width="2"/>
+      </g>
+
+      <!-- ROSS: extremely tall, funnel for a head -->
+      <line x1="300" y1="92" x2="300" y2="182"/>
+      <line x1="300" y1="182" x2="284" y2="234"/>
+      <line x1="300" y1="182" x2="316" y2="234"/>
+      <line x1="300" y1="112" x2="262" y2="96"/>
+      <line x1="300" y1="112" x2="342" y2="138"/>
+      <!-- funnel head -->
+      <path d="M262 18 L338 18 L308 70 L308 92 L292 92 L292 70 Z" fill="#fffdf6"/>
+      <line x1="270" y1="30" x2="330" y2="30" stroke-width="2"/>
+      <!-- red editing pen -->
+      <line x1="262" y1="96" x2="246" y2="74" stroke="#c8361d" stroke-width="5"/>
+      <!-- crossed-out words falling off -->
+      <g stroke="#c8361d" stroke-width="2">
+        <line x1="224" y1="60" x2="244" y2="52"/>
+        <line x1="214" y1="44" x2="232" y2="40"/>
+        <line x1="236" y1="28" x2="250" y2="22"/>
+      </g>
+      <!-- height marker -->
+      <g stroke="#6b665a" stroke-width="1.5">
+        <line x1="356" y1="18" x2="356" y2="234"/>
+        <line x1="350" y1="18" x2="362" y2="18"/>
+        <line x1="350" y1="234" x2="362" y2="234"/>
+      </g>
+
+      <!-- arrow from Jack's scroll into the funnel -->
+      <path d="M150 134 C 190 60, 230 10, 268 14" stroke-dasharray="6 6" stroke-width="2"/>
+      <path d="M258 6 L270 14 L258 22" stroke-width="2"/>
+
+      <!-- drip from Ross down to the machine -->
+      <path d="M342 138 C 380 150, 410 170, 440 176" stroke-dasharray="6 6" stroke-width="2"/>
+      <path d="M430 168 L442 176 L430 184" stroke-width="2"/>
+      <!-- the much shorter prompt -->
+      <rect x="400" y="190" width="22" height="16" fill="#fffdf6" stroke-width="2"/>
+      <line x1="404" y1="198" x2="418" y2="198" stroke-width="1.5"/>
+
+      <!-- THE MACHINE: a box with one very calm light -->
+      <rect x="448" y="140" width="128" height="96" fill="#fffdf6"/>
+      <rect x="462" y="154" width="100" height="40" fill="#1b1b1b"/>
+      <circle cx="512" cy="216" r="8" fill="#2b4fb3" stroke="none"/>
+      <line x1="470" y1="216" x2="490" y2="216" stroke-width="2"/>
+      <line x1="534" y1="216" x2="554" y2="216" stroke-width="2"/>
+    </g>
+    <g font-family="Cousine, Courier, monospace" font-size="13" fill="#1b1b1b" text-anchor="middle">
+      <text x="70" y="254">JACK</text>
+      <text x="300" y="254">ROSS</text>
+      <text x="512" y="254">THE MACHINE</text>
+      <text x="512" y="179" fill="#f6f1e4" font-size="12">waiting...</text>
+      <text x="380" y="130" font-size="11" fill="#6b665a" text-anchor="start">6'6"</text>
+    </g>
+  </svg>
+  <p class="caption">Fig. 1. The process. Not to scale, except Ross.</p>
+
+  <div class="card">
+    <form id="form" autocomplete="off">
+      <label for="prompt">What would you like to ask the machine?</label>
+      <textarea id="prompt" name="prompt" required
+        placeholder="Type anything. A human being will read this first, judge it a little, maybe fix your spelling, and then pass it along. Unless it's funnier not to."></textarea>
+      <div class="row">
+        <div class="meter" aria-live="polite">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="16" fill="#fffdf6" stroke="#1b1b1b" stroke-width="2"/>
+            <path id="gauge" d="M20 20 L20 6" stroke="#c8361d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span id="meterText">Estimated edits by Ross: 0</span>
+        </div>
+        <button type="submit" id="send">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+            <path d="M2 3 H20 L13 11 V17 L9 20 V11 Z"/>
+          </svg>
+          Send it up the Ross
+        </button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <div id="done" aria-live="polite">
+      <svg class="stamp" width="230" height="110" viewBox="0 0 230 110" role="img" aria-label="Rubber stamp: Received, pending Ross">
+        <g fill="none" stroke="#c8361d" stroke-width="4">
+          <rect x="6" y="6" width="218" height="98" rx="6"/>
+          <rect x="14" y="14" width="202" height="82" rx="3" stroke-width="2"/>
+        </g>
+        <g font-family="Cousine, Courier, monospace" fill="#c8361d" text-anchor="middle" font-weight="700">
+          <text x="115" y="52" font-size="26">RECEIVED</text>
+          <text x="115" y="80" font-size="15">PENDING ROSS</text>
+        </g>
+      </svg>
+      <p><b>Your prompt has been placed in a spreadsheet.</b><br>
+      A real one, with rows. Ross will get to it.</p>
+      <button class="again" id="again" type="button">Submit another, I'm not afraid</button>
+    </div>
+  </div>
+
+  <div class="status" aria-label="Department status">
+    <div class="stat">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="16" fill="#fffdf6" stroke="#1b1b1b" stroke-width="2"/>
+        <line class="spin" x1="20" y1="20" x2="20" y2="9" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/>
+        <line class="spinfast" x1="20" y1="20" x2="29" y2="20" stroke="#c8361d" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <b>Turnaround</b>
+      <span>between now and whenever</span>
+    </div>
+    <div class="stat">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round">
+        <rect x="5" y="8" width="30" height="24" fill="#fffdf6"/>
+        <line x1="5" y1="16" x2="35" y2="16"/>
+        <line x1="5" y1="24" x2="35" y2="24"/>
+        <line x1="15" y1="8" x2="15" y2="32"/>
+        <line x1="25" y1="8" x2="25" y2="32"/>
+        <circle cx="30" cy="28" r="3" fill="#c8361d" stroke="none"/>
+      </svg>
+      <b>Ticketing system</b>
+      <span>one Google Sheet, zero columns for "In Progress"</span>
+    </div>
+    <div class="stat">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round">
+        <circle cx="20" cy="12" r="5" fill="#fffdf6"/>
+        <line x1="20" y1="17" x2="20" y2="38"/>
+        <line x1="20" y1="23" x2="10" y2="28"/>
+        <line x1="20" y1="23" x2="30" y2="28"/>
+        <path d="M15 9 L14 3 L18 7.5 M25 9 L26 3 L22 7.5" stroke="#c8361d"/>
+      </svg>
+      <b>Reviewer</b>
+      <span>a man you once wrote as a villain</span>
+    </div>
+  </div>
+
+  <div class="fine">
+    <b>Terms of the arrangement</b>
+    <ol>
+      <li>Nothing you type goes to the machine directly. It goes to Ross. Ross decides.</li>
+      <li>Ross may edit your prompt for clarity, tone, length, or because he thought of a better one and wants credit.</li>
+      <li>No coding knowledge required. Ross will supply the coding knowledge, and also the attitude.</li>
+      <li>The machine has never heard of you. This will change.</li>
+      <li>Responses arrive by whatever channel Ross feels like, possibly Signal, possibly in person, possibly never.</li>
+    </ol>
+  </div>
+
+</main>
+
+<script>
+  // Fill these in from the Google Form (Get pre-filled link).
+  var FORM_ID = "";   // the long id in docs.google.com/forms/d/e/<FORM_ID>/viewform
+  var ENTRY = "";     // e.g. "entry.123456789"
+
+  var form = document.getElementById("form");
+  var box = document.getElementById("prompt");
+  var send = document.getElementById("send");
+  var err = document.getElementById("err");
+  var done = document.getElementById("done");
+  var meterText = document.getElementById("meterText");
+  var gauge = document.getElementById("gauge");
+
+  // The edit meter: longer prompts invite more Ross.
+  var quips = [
+    [0, "Estimated edits by Ross: 0"],
+    [1, "Estimated edits by Ross: 1 (a comma)"],
+    [80, "Estimated edits by Ross: several"],
+    [240, "Estimated edits by Ross: a rewrite"],
+    [600, "Estimated edits by Ross: he's going to call you"]
+  ];
+  box.addEventListener("input", function () {
+    var n = box.value.length, msg = quips[0][1];
+    for (var i = 0; i < quips.length; i++) if (n >= quips[i][0]) msg = quips[i][1];
+    meterText.textContent = msg;
+    var a = Math.min(n / 600, 1) * 270 - 135;
+    var r = a * Math.PI / 180;
+    gauge.setAttribute("d", "M20 20 L" + (20 + 14 * Math.sin(r)).toFixed(1) + " " + (20 - 14 * Math.cos(r)).toFixed(1));
+  });
+  box.dispatchEvent(new Event("input"));
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.textContent = "";
+    var text = box.value.trim();
+    if (!text) { err.textContent = "Ross can't edit nothing. He's tried."; return; }
+    if (!FORM_ID || !ENTRY) { err.textContent = "The line isn't connected yet. Ross is still plugging it in."; return; }
+    send.disabled = true;
+    var body = new FormData();
+    body.append(ENTRY, text);
+    fetch("https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse", {
+      method: "POST", mode: "no-cors", body: body
+    }).then(function () {
+      form.classList.add("hide");
+      done.classList.add("show");
+      box.value = "";
+      box.dispatchEvent(new Event("input"));
+    }).catch(function () {
+      err.textContent = "It didn't go through. Check your connection, or text Ross like a normal person.";
+    }).then(function () { send.disabled = false; });
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    done.classList.remove("show");
+    form.classList.remove("hide");
+    box.focus();
+  });
+</script>
+</body>
+</html>
