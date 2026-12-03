@@ -1,6 +1,6 @@
 // Jack's line: POST /api/jack on rossgoodwin.com.
 // Emails the prompt from rossgoodwin.com/jack/ through Cloudflare Email Routing (the JACK binding).
-// Adapted from a contact form Ross runs elsewhere. Keeps nothing; there is no spreadsheet.
+// Adapted from a contact form Ross runs elsewhere. Keeps nothing.
 //
 // The destination address is never in this repo: set it as the JACK_TO secret
 // (`wrangler secret put JACK_TO`). It must be a verified destination in Email Routing.
