@@ -325,18 +325,44 @@
     if (!text) { err.textContent = "Ross can't edit nothing. He's tried."; return; }
     if (!ENTRY) { err.textContent = "The line isn't connected yet. Ross is still plugging it in."; return; }
     send.disabled = true;
-    var body = new FormData();
-    body.append(ENTRY, text);
-    fetch(FORM, { method: "POST", mode: "no-cors", body: body
-    }).then(function () {
+    post(text, function () {
       form.classList.add("hide");
       done.classList.add("show");
       box.value = "";
       box.dispatchEvent(new Event("input"));
-    }).catch(function () {
-      err.textContent = "It didn't go through. Check your connection, or text Ross like a normal person.";
-    }).then(function () { send.disabled = false; });
+      send.disabled = false;
+    });
   });
+
+  // Posts the way a plain HTML form does, into a hidden frame, so no fetch rules or
+  // fetch-blocking extensions get in the way. Google answers into the frame, unseen.
+  function post(text, after) {
+    var name = "jl" + Date.now();
+    var frame = document.createElement("iframe");
+    frame.name = name;
+    frame.style.display = "none";
+    var f = document.createElement("form");
+    f.method = "POST";
+    f.action = FORM;
+    f.target = name;
+    f.style.display = "none";
+    var field = document.createElement("textarea");
+    field.name = ENTRY;
+    field.value = text;
+    f.appendChild(field);
+    document.body.appendChild(frame);
+    document.body.appendChild(f);
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      after();
+      setTimeout(function () { frame.remove(); f.remove(); }, 1000);
+    }
+    frame.addEventListener("load", finish);
+    setTimeout(finish, 5000);
+    f.submit();
+  }
 
   document.getElementById("again").addEventListener("click", function () {
     done.classList.remove("show");
