@@ -8,7 +8,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "rossgoodwin.com/api/jack", "zone_name": "rossgoodwin.com" }],
-  // No destination_address here, so the address stays out of this public repo.
-  // The JACK_TO secret names it, and it must be a verified destination in Email Routing.
-  "send_email": [{ "name": "JACK" }]
+  // Mail goes out through Mailgun. For an EU Mailgun account, set MAILGUN_API to https://api.eu.mailgun.net.
+  // MAILGUN_KEY and JACK_TO are secrets, set with `wrangler secret put`, so neither is in this public repo.
+  "vars": { "MAILGUN_DOMAIN": "rossgoodwin.com", "MAILGUN_API": "https://api.mailgun.net" }
 }

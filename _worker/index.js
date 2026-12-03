@@ -1,38 +1,28 @@
 // Jack's line: POST /api/jack on rossgoodwin.com.
-// Emails the prompt from rossgoodwin.com/jack/ through Cloudflare Email Routing (the JACK binding).
-// Adapted from a contact form Ross runs elsewhere. Keeps nothing.
+// Emails the prompt from rossgoodwin.com/jack/ through Mailgun, which already handles
+// mail for rossgoodwin.com. Adapted from a contact form Ross runs elsewhere. Keeps nothing.
 //
-// The destination address is never in this repo: set it as the JACK_TO secret
-// (`wrangler secret put JACK_TO`). It must be a verified destination in Email Routing.
-import { EmailMessage } from "cloudflare:email";
-
-const SENDER = "jack@rossgoodwin.com";   // must be on the Email Routing domain
+// Secrets, never in this repo (`wrangler secret put NAME`):
+//   MAILGUN_KEY  a Mailgun sending key for rossgoodwin.com
+//   JACK_TO      where the prompts go
+const SENDER = "jack@rossgoodwin.com";   // rossgoodwin.com is verified in Mailgun
 const TAG = "[Jack Line]";               // filter on this
 const LIMIT = 5000;
 
-function b64(text) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-
-function buildEmail(prompt, to) {
-  const when = new Date().toUTCString();
+async function send(env, prompt) {
   const preview = prompt.replace(/\s+/g, " ").slice(0, 50);
-  const subject = `${TAG} ${preview}${prompt.length > 50 ? "…" : ""}`;
-  const body = [prompt, "", "—", `Sent from rossgoodwin.com/jack/, ${when}.`].join("\r\n");
-  const headers = [
-    `From: Jack's Line <${SENDER}>`,
-    `To: <${to}>`,
-    `Subject: =?UTF-8?B?${b64(subject)}?=`,
-    `Date: ${when}`,
-    `Message-ID: <${crypto.randomUUID()}@rossgoodwin.com>`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=UTF-8",
-    "Content-Transfer-Encoding: base64",
-  ];
-  return headers.join("\r\n") + "\r\n\r\n" + b64(body).replace(/.{1,76}/g, "$&\r\n");
+  const body = new FormData();
+  body.set("from", `Jack's Line <${SENDER}>`);
+  body.set("to", env.JACK_TO);
+  body.set("subject", `${TAG} ${preview}${prompt.length > 50 ? "…" : ""}`);
+  body.set("text", `${prompt}\n\n—\nSent from rossgoodwin.com/jack/, ${new Date().toUTCString()}.`);
+  const api = env.MAILGUN_API || "https://api.mailgun.net";
+  const r = await fetch(`${api}/v3/${env.MAILGUN_DOMAIN}/messages`, {
+    method: "POST",
+    headers: { Authorization: "Basic " + btoa("api:" + env.MAILGUN_KEY) },
+    body,
+  });
+  if (!r.ok) throw new Error(`Mailgun ${r.status}: ${(await r.text()).slice(0, 200)}`);
 }
 
 function reply(request, ok, note) {
@@ -53,9 +43,9 @@ async function jack(request, env) {
   const prompt = (form.get("prompt") || "").toString().trim();
   if (!prompt) return reply(request, false, "Empty prompt.");
   if (prompt.length > LIMIT) return reply(request, false, "Too long.");
-  if (!env.JACK_TO) return reply(request, false, "No destination set.");
+  if (!env.JACK_TO || !env.MAILGUN_KEY) return reply(request, false, "Not set up.");
   try {
-    await env.JACK.send(new EmailMessage(SENDER, env.JACK_TO, buildEmail(prompt, env.JACK_TO)));
+    await send(env, prompt);
   } catch (err) {
     console.log("jack send failed", String(err));
     return reply(request, false, "Send failed.");
