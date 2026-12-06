@@ -3,7 +3,8 @@
   "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf, RFO_Ad.pdf); held for review (a-c.pdf and augury.zip, password-protected; a-e.jpg and living_room_360.jpg, personal photos; mp3_file_list.txt; on_mania_01.mp3 and its transcript); jack/, an unlisted page for a friend; OPPC/, a redirect to the oppc/ project page.",
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
   "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo. Also the two glass/ pages from this repo, listed here so the sitemap gives their addresses without .html.",
-  "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags."
+  "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags.",
+  "repos": "Public, non-fork repos of Ross's that serve no page here. Shown on /sitemap/ only, linked to GitHub. Left off: foobarbazbot (empty) and word2vec (a copy of Google's code). Move a repo to \"pages\" if it turns out to serve a page at rossgoodwin.com/<repo>/."
  },
  "exclude": [
   ".well-known/*",
@@ -1030,6 +1031,212 @@
    "lastmod": "2021-08-30T21:42:22-07:00",
    "section": "hypertext",
    "desc": "Posts with no semester tag."
+  }
+ ],
+ "repos": [
+  {
+   "name": "-",
+   "title": "-",
+   "year": 2020,
+   "desc": "A joke shell script, billed in its README as the algorithm that turns the universe into paperclips."
+  },
+  {
+   "name": "a-i.llc",
+   "title": "a-i.llc",
+   "year": 2020,
+   "desc": "\"I invented AGI & you can too\": the page once served at the a-i.llc domain, with poems written from images."
+  },
+  {
+   "name": "flight359",
+   "title": "Flight 359",
+   "year": 2019,
+   "desc": "NaNoGenMo 2019: the novel Ghost Flights and the code and defunct-airport list behind it."
+  },
+  {
+   "name": "poemportraits-backend",
+   "title": "POEMPORTRAITS backend",
+   "year": 2018,
+   "desc": "The server and neural network behind POEMPORTRAITS."
+  },
+  {
+   "name": "region-captioner",
+   "title": "Region Captioner",
+   "year": 2017,
+   "desc": "A browser interface for dense image captioning: captions for every region of a photo."
+  },
+  {
+   "name": "sfpc",
+   "title": "Predictive Text Machines",
+   "year": 2017,
+   "desc": "Class plan and code for a two-day workshop at the School for Poetic Computation: Markov chains, scraping, LSTMs."
+  },
+  {
+   "name": "razer",
+   "title": "Razer RGB",
+   "year": 2016,
+   "desc": "Patterns and scrolling text for a Razer RGB keyboard, in Python."
+  },
+  {
+   "name": "american-names",
+   "title": "American Names",
+   "year": 2016,
+   "desc": "Lists of American first names and surnames, as JSON."
+  },
+  {
+   "name": "lexiconjure",
+   "title": "lexiconjure",
+   "year": 2016,
+   "desc": "A bot that defines invented words with a neural network trained on the Oxford English Dictionary."
+  },
+  {
+   "name": "python-image",
+   "title": "Image Processing with Python",
+   "year": 2016,
+   "desc": "Workshop materials from the ITP Unconference, January 2016."
+  },
+  {
+   "name": "neuralsnap",
+   "title": "NeuralSnap",
+   "year": 2016,
+   "desc": "Turns an image into a poem: a caption from one neural network, expanded into verse by another."
+  },
+  {
+   "name": "survdoc",
+   "title": "survdoc",
+   "year": 2015,
+   "desc": "Final project for Surveillance Documentary at NYU ITP, built on face detection."
+  },
+  {
+   "name": "gifjockey",
+   "title": "GIF Jockey",
+   "year": 2015,
+   "desc": "Maps every key on the keyboard to a GIF that pulses with sound from the microphone."
+  },
+  {
+   "name": "bizarromoma",
+   "title": "BizarroMoMA",
+   "year": 2015,
+   "desc": "A bot that posted alternate versions of items in the MoMA collection."
+  },
+  {
+   "name": "tweetpts-backend",
+   "title": "TweetPoints backend",
+   "year": 2015,
+   "desc": "The server behind TweetPoints."
+  },
+  {
+   "name": "wraithhimself",
+   "title": "wraithhimself",
+   "year": 2015,
+   "desc": "A bot that read Infinite Jest one word at a time, as the first word of retweets."
+  },
+  {
+   "name": "photosynthesis",
+   "title": "word.camera",
+   "year": 2015,
+   "desc": "The code behind word.camera, which turns photos into text."
+  },
+  {
+   "name": "fourohfour",
+   "title": "Four, oh four...",
+   "year": 2015,
+   "desc": "The code that generated the book Four, oh four, written from URL endings."
+  },
+  {
+   "name": "itpcamp",
+   "title": "Creative Text Manipulation with Python",
+   "year": 2015,
+   "desc": "Notebooks from an ITP Camp workshop on natural language processing for creative writing."
+  },
+  {
+   "name": "tokenizer",
+   "title": "tokenizer",
+   "year": 2015,
+   "desc": "A natural language tokenizer whose output can be turned back into the original text."
+  },
+  {
+   "name": "gutenflag",
+   "title": "GutenFlag",
+   "year": 2015,
+   "desc": "A bot that recommends Project Gutenberg books."
+  },
+  {
+   "name": "drgonzo",
+   "title": "Dr. Gonzo",
+   "year": 2015,
+   "desc": "A therapist chatbot that talks like Hunter S. Thompson."
+  },
+  {
+   "name": "videopizza",
+   "title": "videopizza",
+   "year": 2015,
+   "desc": "Scripts that cut and summarize C-SPAN video."
+  },
+  {
+   "name": "musapaedia",
+   "title": "Musapaedia",
+   "year": 2015,
+   "desc": "Pandora for poetry, made at the NYPL Labs Open Book Hack Day."
+  },
+  {
+   "name": "mtg",
+   "title": "The Mechanical Turk's Ghost",
+   "year": 2014,
+   "desc": "Code for a chess set that makes music as you play."
+  },
+  {
+   "name": "plotgen",
+   "title": "plotgen",
+   "year": 2014,
+   "desc": "A story plot generator for NaNoGenMo 2014, the start of FicGen."
+  },
+  {
+   "name": "typingtutor",
+   "title": "Typing Tutor",
+   "year": 2014,
+   "desc": "A typing tutor for the stenographer gloves, in Processing."
+  },
+  {
+   "name": "emoji",
+   "title": "Emoji Subtitles",
+   "year": 2014,
+   "desc": "Generates emoji subtitles for video."
+  },
+  {
+   "name": "che55",
+   "title": "che55",
+   "year": 2014,
+   "desc": "A chess board and visualizer in Processing."
+  },
+  {
+   "name": "edgefinder",
+   "title": "Edge Finder",
+   "year": 2014,
+   "desc": "Edge finding over live video, in Processing."
+  },
+  {
+   "name": "flyby",
+   "title": "Python & Code Poetry FlyBy",
+   "year": 2014,
+   "desc": "Slides and code from an ITP session on Python and code poetry, October 2014."
+  },
+  {
+   "name": "primitivefractal",
+   "title": "Primitive Fractal",
+   "year": 2014,
+   "desc": "Fractals drawn with basic shapes in Processing, with zooming and color versions."
+  },
+  {
+   "name": "poetizer",
+   "title": "Poetizer",
+   "year": 2014,
+   "desc": "Writes free or fixed verse from any text, using Markov chains, rhyme and meter."
+  },
+  {
+   "name": "lyricist",
+   "title": "Lyricist",
+   "year": 2014,
+   "desc": "Writes song lyrics from any text."
   }
  ]
 }

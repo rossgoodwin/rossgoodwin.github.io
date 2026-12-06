@@ -12,6 +12,10 @@ Two sources feed both outputs:
   2. The "pages" list in sitemap_sources.json: pages that other repos
      serve at rossgoodwin.com/<repo>/. Edit it by hand.
 
+A third list, "repos", names public repos that serve no page here. They
+show on /sitemap/ only, in their own section linking to GitHub, and stay
+out of sitemap.xml, which lists rossgoodwin.com addresses alone.
+
 Dates come from git history, so run this in a full clone, not a shallow one.
 """
 
@@ -25,6 +29,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 BASE = "https://rossgoodwin.com/"
+GITHUB = "https://github.com/rossgoodwin/"
 SOURCES = "sitemap_sources.json"
 
 SECTIONS = [
@@ -153,6 +158,25 @@ def item(e):
     return f'<li><a href="{href}">{html.escape(e["title"])}</a>{meta_html}{desc_html}</li>'
 
 
+def repo_block():
+    repos = json.load(open(SOURCES)).get("repos", [])
+    if not repos:
+        return ""
+    items = []
+    for r in sorted(repos, key=lambda r: (-r["year"], r["title"].lower())):
+        href = html.escape(GITHUB + quote(r["name"]))
+        desc = f'<div class="desc">{html.escape(r["desc"])}</div>' if r.get("desc") else ""
+        items.append(
+            f'<li><a href="{href}">{html.escape(r["title"])}</a>'
+            f' <span class="meta">{r["year"]}</span>{desc}</li>'
+        )
+    return (
+        f'<section class="card">\n<h2>On GitHub <span class="count">{len(repos)}</span></h2>\n'
+        f'<p class="note">Public code with no page on this site.</p>\n'
+        f"<ul>\n" + "\n".join(items) + "\n</ul>\n</section>"
+    )
+
+
 def write_page(entries):
     home = next(e for e in entries if e["path"] == "")
     blocks = []
@@ -173,6 +197,9 @@ def write_page(entries):
             f'<section class="card">\n<h2>{name} <span class="count">{len(group)}</span></h2>\n'
             f"<ul>\n{items}\n</ul>\n</section>"
         )
+    extra = repo_block()
+    if extra:
+        blocks.append(extra)
     total = len(entries)
     body = "\n\n".join(blocks)
     page = f"""<!DOCTYPE html>
@@ -217,6 +244,7 @@ li {{ padding: 6px 0; border-top: 1px solid #EEE; }}
 li:first-child {{ border-top: 0; }}
 .meta {{ color: #888; font-size: 12px; white-space: nowrap; margin-left: 6px; }}
 .desc {{ color: #555; font-size: 13px; margin-top: 2px; }}
+.note {{ color: #777; font-size: 13px; margin: -4px 0 8px; }}
 li {{ padding: 9px 0; }}
 footer {{ font-size: 13px; color: #777; margin-top: 8px; }}
 </style>
