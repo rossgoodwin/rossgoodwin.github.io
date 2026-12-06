@@ -433,6 +433,46 @@
    "desc": "A small tool: upload a text file, mark passages, download the notes as JSON."
   },
   {
+   "path": "cutup/",
+   "title": "Cut-Up",
+   "lastmod": "2014-12-15T16:58:51-05:00",
+   "year": 2014,
+   "section": "projects",
+   "desc": "The cut-up method of Brion Gysin, as Burroughs describes it, written in Python."
+  },
+  {
+   "path": "paletteknife/",
+   "title": "Palette Knife",
+   "lastmod": "2015-07-28T10:23:55-04:00",
+   "year": 2015,
+   "section": "projects",
+   "desc": "Pulls a color palette out of a photo from your webcam."
+  },
+  {
+   "path": "deepdreamdancer/",
+   "title": "DeepDreamDancer.gif",
+   "lastmod": "2021-09-04T14:41:04-07:00",
+   "year": 2015,
+   "section": "projects",
+   "desc": "A GIF made with Google's DeepDream in 2015 that reached the front page of Reddit."
+  },
+  {
+   "path": "deepdreamjellyfish/",
+   "title": "DeepDreamJellyfish.gif",
+   "lastmod": "2021-09-04T15:50:46-07:00",
+   "year": 2015,
+   "section": "projects",
+   "desc": "A jellyfish GIF made with Google's DeepDream in 2015."
+  },
+  {
+   "path": "wordcar/",
+   "title": "Word Car",
+   "lastmod": "2017-09-28T13:20:51-05:00",
+   "year": 2017,
+   "section": "projects",
+   "desc": "Raw code from the March 2017 drive from Brooklyn to New Orleans, where a car narrated its own trip."
+  },
+  {
    "path": "narratedreality/",
    "title": "Narrated Reality",
    "lastmod": "2021-09-22T07:02:22-07:00",
