@@ -14,7 +14,7 @@
 <h1>The declaration, on paper</h1>
 </div>
 
-<p>Glass keeps what it knows on your phone. It has no account, no analytics and no crash reporter, and Ross Goodwin never sees anything about you.</p>
+<p>Glass keeps what it knows on your phone, except, if you turn on the songs, the push token. It has no account, no analytics and no crash reporter, and Ross Goodwin never sees anything about you.</p>
 
 <h2>What it reads, and keeps nowhere</h2>
 <ul>
@@ -39,6 +39,7 @@
 <li>three hours of sea-level pressure figures</li>
 <li>whether you've seen the Location, Listen and boarding pass cards, and any pass you swiped off the Lock Screen</li>
 <li>the widgets' copy of the sky</li>
+<li>your answer to the songs, the push token Glass sent its board, and the last two warning readings</li>
 </ul>
 <p>They stay on the phone until you delete them or delete Glass. Deleting Glass deletes all of them. The phone's backups include them, as they include every app's settings.</p>
 <p>While your boarding pass shows on the Lock Screen, iOS holds three things for Glass: when your pass ends, the Moon's phase, and which way its lit side turns, worked out from where you are. The place itself never reaches iOS's hands, only the angle. Deleting the boarding pass's record on the declaration ends it.</p>
@@ -48,11 +49,15 @@
 <li>Buying a pass goes through Apple's App Store, and to show prices and check which passes you hold, Glass asks Apple each time it opens. Apple keeps your purchase history, and Glass can't delete it.</li>
 <li>While the glass is on screen, your location, rounded to about a kilometer, goes to Apple's weather service for Wind, Air and Cloud, no more than once every ten minutes, and again when you've moved 5 kilometers. Apple says it uses the location only for the forecast, doesn't tie it to you and doesn't follow it from one ask to the next.</li>
 <li>For the Sea, Kp, the news tone and the chatter, Glass asks its board at board.rossgoodwin.com, which reads them for everyone at once: the sea as NOAA's forecast for about 1,700 places around the world's coasts, the same copy for every phone. Your phone finds the place nearest you in that copy itself, so your location never goes to the board. The request carries nothing from Glass; the board sees your phone's internet address, as any website does, and keeps no record of the request.</li>
+<li>If you turn on the songs, Glass sends its board the push token, as below. Apple delivers the songs' notifications; Apple's own privacy policy covers that.</li>
 <li>When you share your runes, Glass hands iOS a small file of them, or a picture, and you choose where it goes. A file of runes someone sends you opens in Glass, and Glass keeps its runes only if you say so.</li>
 </ul>
-<p>Glass keeps none of what comes back anywhere but in memory while it runs, and sends nothing else over the network.</p>
+<p>Glass keeps none of what comes back anywhere but in memory while it runs, but for the songs' last two warning readings, and sends nothing else over the network.</p>
 <p>To see your purchase history on the iPhone, open Settings, your name, Media &amp; Purchases, View Account, Purchase History. Apple's own privacy page, <a href="https://www.apple.com/privacy/">apple.com/privacy</a>, covers what Apple does with it.</p>
 <p>The Pilot's notes are written by the phone's own model (Apple Intelligence) and never leave the phone.</p>
+
+<h2>The songs</h2>
+<p>If you turn on the songs, Glass sends its board one thing: the push token iOS gives Glass so notifications can reach your phone. It carries nothing else about you or your phone. The board, a Cloudflare Worker on board.rossgoodwin.com, keeps the token only to send the two songs, as notifications through Apple, when the Apocalypse Early Warning System holds at 5 and when it comes back down, and to send a test when you ask for one. It keeps nothing with the token: no name, no place, no time you opened Glass. Turn the songs off, or delete their row on the declaration, and Glass asks the board to delete the token; if you turn off notifications for Glass or delete Glass, Apple tells the board the token is no good and the board deletes it. Glass also asks the board for the warning reading, carrying nothing.</p>
 
 <h2>Changes</h2>
 <p>If Glass ever reads, keeps or sends anything new, this page and the declaration change first.</p>
