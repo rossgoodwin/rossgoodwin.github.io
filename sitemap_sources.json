@@ -2,7 +2,7 @@
  "_notes": {
   "exclude": "Repo files kept off the sitemap. Plumbing; dweet support files (ghost.html, j.html, h.svg); duplicates (augury, second deepchef); work from before 2014 (both resumes, space_weapons.pdf, RFO_Ad.pdf); held for review (a-c.pdf and augury.zip, password-protected; a-e.jpg and living_room_360.jpg, personal photos; mp3_file_list.txt; on_mania_01.mp3 and its transcript); jack/, an unlisted page for a friend.",
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
-  "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo.",
+  "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo. Also the two glass/ pages from this repo, listed here so the sitemap gives their addresses without .html.",
   "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags."
  },
  "exclude": [
@@ -47,7 +47,8 @@
   "augury.zip",
   "living_room_360.jpg",
   "RFO_Ad.pdf",
-  "jack/*"
+  "jack/*",
+  "glass/*"
  ],
  "labels": {
   "yeti/index.html": {
@@ -326,6 +327,22 @@
   }
  },
  "pages": [
+  {
+   "path": "glass/privacy",
+   "title": "Glass: the declaration, on paper",
+   "lastmod": "2026-12-05T19:02:10-08:00",
+   "year": 2026,
+   "section": "projects",
+   "desc": "What the iPhone app Glass reads, what it keeps on the phone, and what goes to Apple."
+  },
+  {
+   "path": "glass/support",
+   "title": "Glass: information desk",
+   "lastmod": "2026-12-05T19:02:10-08:00",
+   "year": 2026,
+   "section": "projects",
+   "desc": "Help for the iPhone app Glass: passes on a new phone, deleting what it keeps, refunds."
+  },
   {
    "path": "tamerlane-chess/",
    "title": "Full Tamerlane Chess",
