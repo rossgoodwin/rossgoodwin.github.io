@@ -473,6 +473,54 @@
    "desc": "Raw code from the March 2017 drive from Brooklyn to New Orleans, where a car narrated its own trip."
   },
   {
+   "path": "dp/",
+   "title": "dp",
+   "lastmod": "2014-09-17T23:17:54-04:00",
+   "year": 2014,
+   "section": "projects",
+   "desc": "A submission form, built as a Google Form, from 2014."
+  },
+  {
+   "path": "tweetingpoints/",
+   "title": "TweetPoints",
+   "lastmod": "2015-07-27T12:39:48-04:00",
+   "year": 2015,
+   "section": "projects",
+   "desc": "Word clouds from the tweets of candidates in the 2016 presidential election."
+  },
+  {
+   "path": "soundcamera/",
+   "title": "Sound Camera",
+   "lastmod": "2015-09-19T02:27:27-04:00",
+   "year": 2015,
+   "section": "projects",
+   "desc": "A camera that picks music to match a photo."
+  },
+  {
+   "path": "monolog-fiddle/",
+   "title": "WittyFiddle",
+   "lastmod": "2016-12-22T20:11:29-08:00",
+   "year": 2016,
+   "section": "projects",
+   "desc": "A copy of Wit.ai's WittyFiddle, a browser tool for prototyping Wit chat bots."
+  },
+  {
+   "path": "poemportraits/",
+   "title": "poemportraits",
+   "lastmod": "2018-07-29T22:28:36-04:00",
+   "year": 2018,
+   "section": "projects",
+   "desc": "Front end for POEMPORTRAITS: give it a word and get back a poem drawn over your portrait."
+  },
+  {
+   "path": "catalyst/",
+   "title": "catalyst",
+   "lastmod": "2019-10-08T15:38:30-07:00",
+   "year": 2019,
+   "section": "projects",
+   "desc": "Type to a speaking AI that writes back with poems and images."
+  },
+  {
    "path": "narratedreality/",
    "title": "Narrated Reality",
    "lastmod": "2021-09-22T07:02:22-07:00",
