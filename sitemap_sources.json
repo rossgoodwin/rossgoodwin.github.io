@@ -434,14 +434,6 @@
    "desc": "A small tool: upload a text file, mark passages, download the notes as JSON."
   },
   {
-   "path": "cutup/",
-   "title": "Cut-Up",
-   "lastmod": "2014-12-15T16:58:51-05:00",
-   "year": 2014,
-   "section": "projects",
-   "desc": "The cut-up method of Brion Gysin, as Burroughs describes it, written in Python."
-  },
-  {
    "path": "paletteknife/",
    "title": "Palette Knife",
    "lastmod": "2015-07-28T10:23:55-04:00",
@@ -1044,7 +1036,7 @@
    "name": "a-i.llc",
    "title": "a-i.llc",
    "year": 2020,
-   "desc": "\"I invented AGI & you can too\": the page once served at the a-i.llc domain, with poems written from images."
+   "desc": "\"I invented AGI & you can too\": a page of poems written from images, once served on its own domain."
   },
   {
    "name": "flight359",
@@ -1237,6 +1229,12 @@
    "title": "Lyricist",
    "year": 2014,
    "desc": "Writes song lyrics from any text."
+  },
+  {
+   "name": "cutup",
+   "title": "Cut-Up",
+   "year": 2014,
+   "desc": "The cut-up method of Brion Gysin, as Burroughs describes it, written in Python."
   }
  ]
 }
