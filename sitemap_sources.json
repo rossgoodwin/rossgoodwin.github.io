@@ -1039,6 +1039,14 @@
    "lastmod": "2021-08-30T21:42:22-07:00",
    "section": "hypertext",
    "desc": "Posts with no semester tag."
+  },
+  {
+   "path": "elba/",
+   "title": "Exit from Elba",
+   "lastmod": "2026-12-08T08:22:25-08:00",
+   "year": 2026,
+   "section": "projects",
+   "desc": "A short point-and-click adventure in the browser: Napoleon looking for a way off Elba in 1815."
   }
  ],
  "repos": [
