@@ -108,8 +108,8 @@
     el.setAttribute('fill', 'none');
     el.setAttribute('stroke', 'currentColor');
     el.setAttribute('stroke-width', width);
-    el.setAttribute('stroke-linecap', 'round');
-    el.setAttribute('stroke-linejoin', 'round');
+    el.setAttribute('stroke-linecap', 'square');
+    el.setAttribute('stroke-linejoin', 'miter');
     if (dash) el.setAttribute('stroke-dasharray', dash);
     if (opacity) el.setAttribute('opacity', opacity);
     svg.appendChild(el);
