@@ -18,17 +18,20 @@
   var GAP = 1.2, HIGH = 3, LETTER = 2;
   var RG_HALF = (LETTER * 2 + GAP) / 2;     // half the width of "RG", the measure every other word is held to
 
-  // ---- how a stroke is drawn at each depth, from farthest to nearest: [nearest depth it holds, width, dash, opacity].
+  // ---- how a stroke is drawn at each depth, from farthest to nearest: [nearest depth it holds, width, opacity].
   // Behind the page it is dotted, thinner and fainter the farther back it lies; in front, solid, and heavier the nearer.
   var BANDS = [
-    [-0.7, 0.06, '0.02 0.2', 0.5],
-    [-0.3, 0.08, '0.02 0.2', 0.65],
-    [0, 0.10, '0.02 0.2', 0.8],
+    [-0.7, 0.06, 0.5],
+    [-0.3, 0.08, 0.65],
+    [0, 0.10, 0.8],
     [0.3, 0.14],
     [0.7, 0.17],
     [Infinity, 0.21]
   ];
+  var DOTTED = 3;     // how many of those bands, the farthest ones, are dotted
   var PLAIN = 4;      // the band a word at rest is drawn in
+  var PITCH = 0.22, DOT = 0.02;     // from one dot to the next along a stroke, and a dot's own length
+  var CLEAR = 0.16;                 // no two dots of a word sit closer than this, so none run together where strokes meet
   function bandOf(depth) {
     for (var b = 0; b < BANDS.length - 1; b++) if (depth < BANDS[b][0]) return b;
     return b;
@@ -66,6 +69,25 @@
       }
     }
     return pts;
+  }
+
+  // The dots of one traced stroke, evenly spaced and set in half a step from each end: [x, y, and half the dot's length along the stroke].
+  // They belong to the letter, not to the line as drawn, so they keep their places as it turns.
+  function dotsAlong(pts) {
+    var lens = [], total = 0, out = [], i;
+    for (i = 1; i < pts.length; i++) {
+      var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+      lens.push(Math.sqrt(dx * dx + dy * dy));
+      total += lens[i - 1];
+    }
+    var n = Math.max(1, Math.round(total / PITCH)), seg = 0, before = 0;
+    for (i = 0; i < n; i++) {
+      var at = (i + 0.5) * total / n;
+      while (seg < lens.length - 1 && before + lens[seg] < at) before += lens[seg++];
+      var a = pts[seg], b = pts[seg + 1], u = (at - before) / lens[seg], h = DOT / 2 / lens[seg];
+      out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, (b[0] - a[0]) * h, (b[1] - a[1]) * h]);
+    }
+    return out;
   }
 
   // ---- the turn: a list of [axis, axis, angle], applied in order
@@ -126,9 +148,22 @@
         0.22 * (xs * xs - y * y) - 0.3];
     }
 
-    var lines = [];
+    var lines = [], kept = [];
     letters.forEach(function (strokes, k) {
-      strokes.forEach(function (s) { lines.push(trace(s, k * (LETTER + GAP)).map(lift)); });
+      strokes.forEach(function (s) {
+        var pts = trace(s, k * (LETTER + GAP));
+        lines.push(pts.map(lift));
+        dotsAlong(pts).forEach(function (dot) {
+          for (var i = 0; i < kept.length; i++) {
+            var dx = kept[i][0] - dot[0], dy = kept[i][1] - dot[1];
+            if (dx * dx + dy * dy < CLEAR * CLEAR) return;
+          }
+          kept.push(dot);
+        });
+      });
+    });
+    var dots = kept.map(function (dot) {      // each a short dash: its two ends
+      return [lift([dot[0] - dot[2], dot[1] - dot[3]]), lift([dot[0] + dot[2], dot[1] + dot[3]])];
     });
 
     var bx = half + 0.7, by = HIGH / 2 + 0.6;
@@ -139,19 +174,18 @@
     svg.setAttribute('aria-hidden', 'true');
     svg.style.cssText = 'display:inline-block;vertical-align:middle;overflow:visible;touch-action:manipulation;max-width:100%;height:auto';
 
-    function path(width, dash, opacity) {
+    function path(width, opacity) {
       var el = document.createElementNS(NS, 'path');
       el.setAttribute('fill', 'none');
       el.setAttribute('stroke', 'currentColor');
       el.setAttribute('stroke-width', width);
       el.setAttribute('stroke-linecap', 'square');
       el.setAttribute('stroke-linejoin', 'miter');
-      if (dash) el.setAttribute('stroke-dasharray', dash);
       if (opacity) el.setAttribute('opacity', opacity);
       svg.appendChild(el);
       return el;
     }
-    var paths = BANDS.map(function (b) { return path(b[1], b[2], b[3]); });      // farthest first, so nearer strokes lie on top
+    var paths = BANDS.map(function (b) { return path(b[1], b[2]); });      // farthest first, so nearer strokes lie on top
 
     host.setAttribute('role', 'img');
     host.setAttribute('aria-label', word);
@@ -162,22 +196,33 @@
       host: host, svg: svg, seen: true,
       push: { x: 0, y: 0, tx: 0, ty: 0 },     // pointer, eased
       draw: function (t, scroll) {
-        var spins = spinsAt(t, scroll, me.push), d = [], b;
+        var spins = spinsAt(t, scroll, me.push), d = [], b, i;
+        function seen(p) {
+          var q = turn(p, spins), depth = q[2] + 0.5 * q[4], k = 1 / (1 - DEPTH * fit * depth);
+          return { x: q[0] * k, y: q[1] * k, d: depth };
+        }
         for (b = 0; b < paths.length; b++) d.push('');
-        for (var i = 0; i < lines.length; i++) {
+        // in front of the page, the strokes themselves
+        for (i = 0; i < lines.length; i++) {
           var prev = null, was = -1;
           for (var j = 0; j < lines[i].length; j++) {
-            var q = turn(lines[i][j], spins);
-            var depth = q[2] + 0.5 * q[4];
-            var k = 1 / (1 - DEPTH * fit * depth);
-            var cur = { x: q[0] * k, y: q[1] * k, d: depth };
+            var cur = seen(lines[i][j]);
             if (prev) {
               b = bandOf((prev.d + cur.d) / 2 * fit);      // eased like the perspective, so a wide word isn't all extremes
-              d[b] += (b === was ? '' : 'M' + f(prev.x) + ' ' + f(prev.y)) + 'L' + f(cur.x) + ' ' + f(cur.y);
+              if (b < DOTTED) b = -1;
+              else d[b] += (b === was ? '' : 'M' + f(prev.x) + ' ' + f(prev.y)) + 'L' + f(cur.x) + ' ' + f(cur.y);
               was = b;
             }
             prev = cur;
           }
+        }
+        // behind it, their dots
+        for (i = 0; i < dots.length; i++) {
+          var a = seen(dots[i][0]);
+          b = bandOf(a.d * fit);
+          if (b >= DOTTED) continue;
+          var z = seen(dots[i][1]);
+          d[b] += 'M' + f(a.x) + ' ' + f(a.y) + 'L' + f(z.x) + ' ' + f(z.y);
         }
         for (b = 0; b < paths.length; b++) paths[b].setAttribute('d', d[b]);
       },
