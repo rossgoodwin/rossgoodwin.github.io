@@ -217,6 +217,13 @@
     });
   }, { passive: true });
 
+  // When the pointer leaves the window, or a finger lifts, the words ease back to their own drift.
+  function letGo() { each(function (w) { w.push.tx = 0; w.push.ty = 0; }); }
+  function lifted(e) { if (e.pointerType === 'touch') letGo(); }
+  document.documentElement.addEventListener('pointerleave', letGo);
+  window.addEventListener('pointerup', lifted, { passive: true });
+  window.addEventListener('pointercancel', lifted, { passive: true });
+
   function tilted(e) {
     if (e.beta === null || e.gamma === null) return;
     if (!lean.zero) lean.zero = [e.beta, e.gamma];      // however the phone is held first counts as level
