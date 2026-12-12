@@ -111,7 +111,7 @@ def collect():
 
     stamp = max(e["lastmod"] for e in entries)
     entries.append({
-        "path": "sitemap/", "title": "Site map", "section": None,
+        "path": "sitemap/", "title": "Sitemap", "section": None,
         "year": None, "lastmod": stamp, "file": None,
         "desc": "This page: every page and file on rossgoodwin.com, with a line on each.",
     })
@@ -210,7 +210,7 @@ def write_page(entries):
 <meta name="description" content="Every page and file on rossgoodwin.com.">
 <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
 <link href="https://fonts.googleapis.com/css?family=Cousine:400,700,400italic,700italic" rel="stylesheet">
-<title>Site map | Ross Goodwin</title>
+<title>Sitemap | Ross Goodwin</title>
 <style>
 body {{
   margin: 0;
@@ -228,6 +228,8 @@ a:active {{ background: #E74C3C; color: #FFF; }}
 header {{ margin-bottom: 28px; }}
 header .home {{ font-size: 13px; }}
 h1 {{ font-size: 26px; margin: 8px 0 6px; }}
+h1 .rg-glyphs {{ color: #C0392B; }}
+h1 .rg-glyphs svg {{ margin: 10px 0 10px -7px; }}
 header p {{ margin: 0; color: #555; }}
 .card {{
   background: #FFF;
@@ -253,7 +255,7 @@ footer {{ font-size: 13px; color: #777; margin-top: 8px; }}
 <main>
 <header>
 <a class="home" href="/">rossgoodwin.com</a>
-<h1>Site map</h1>
+<h1><span class="rg-glyphs" data-unit="10">Sitemap</span></h1>
 <p>Every page and file on this site, {total} in all, with a line on what each one holds.</p>
 </header>
 
@@ -261,6 +263,7 @@ footer {{ font-size: 13px; color: #777; margin-top: 8px; }}
 
 <footer>The same list in machine-readable form lives at <a href="/sitemap.xml">sitemap.xml</a>. Robots of any kind are welcome.</footer>
 </main>
+<script src="/js/rg.js?v=3"></script>
 </body>
 </html>
 """
