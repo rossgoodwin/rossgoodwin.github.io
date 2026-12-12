@@ -18,6 +18,22 @@
   var GAP = 1.2, HIGH = 3, LETTER = 2;
   var RG_HALF = (LETTER * 2 + GAP) / 2;     // half the width of "RG", the measure every other word is held to
 
+  // ---- how a stroke is drawn at each depth, from farthest to nearest: [nearest depth it holds, width, dash, opacity].
+  // Behind the page it is dotted, thinner and fainter the farther back it lies; in front, solid, and heavier the nearer.
+  var BANDS = [
+    [-0.7, 0.06, '0.02 0.2', 0.5],
+    [-0.3, 0.08, '0.02 0.2', 0.65],
+    [0, 0.10, '0.02 0.2', 0.8],
+    [0.3, 0.14],
+    [0.7, 0.17],
+    [Infinity, 0.21]
+  ];
+  var PLAIN = 4;      // the band a word at rest is drawn in
+  function bandOf(depth) {
+    for (var b = 0; b < BANDS.length - 1; b++) if (depth < BANDS[b][0]) return b;
+    return b;
+  }
+
   // ---- the letters, each on a grid 2 wide and 3 high, y down:
   // ['L', x1, y1, x2, y2], ['A', cx, cy, r, from, to] or ['E', cx, cy, rx, ry, from, to], angles in degrees
   var GLYPHS = {
@@ -135,8 +151,7 @@
       svg.appendChild(el);
       return el;
     }
-    var far = path(0.09, '0.02 0.2', 0.75);     // behind the page: dotted and thin
-    var near = path(0.17);                      // in front of it: solid
+    var paths = BANDS.map(function (b) { return path(b[1], b[2], b[3]); });      // farthest first, so nearer strokes lie on top
 
     host.setAttribute('role', 'img');
     host.setAttribute('aria-label', word);
@@ -147,25 +162,34 @@
       host: host, svg: svg, seen: true,
       push: { x: 0, y: 0, tx: 0, ty: 0 },     // pointer, eased
       draw: function (t, scroll) {
-        var spins = spinsAt(t, scroll, me.push), dn = '', df = '';
+        var spins = spinsAt(t, scroll, me.push), d = [], b;
+        for (b = 0; b < paths.length; b++) d.push('');
         for (var i = 0; i < lines.length; i++) {
-          var prev = null, was = 0;
+          var prev = null, was = -1;
           for (var j = 0; j < lines[i].length; j++) {
             var q = turn(lines[i][j], spins);
             var depth = q[2] + 0.5 * q[4];
             var k = 1 / (1 - DEPTH * fit * depth);
             var cur = { x: q[0] * k, y: q[1] * k, d: depth };
             if (prev) {
-              var side = (prev.d + cur.d) / 2 >= 0 ? 1 : -1;
-              var seg = (side === was ? '' : 'M' + f(prev.x) + ' ' + f(prev.y)) + 'L' + f(cur.x) + ' ' + f(cur.y);
-              if (side > 0) dn += seg; else df += seg;
-              was = side;
+              b = bandOf((prev.d + cur.d) / 2 * fit);      // eased like the perspective, so a wide word isn't all extremes
+              d[b] += (b === was ? '' : 'M' + f(prev.x) + ' ' + f(prev.y)) + 'L' + f(cur.x) + ' ' + f(cur.y);
+              was = b;
             }
             prev = cur;
           }
         }
-        near.setAttribute('d', dn);
-        far.setAttribute('d', df);
+        for (b = 0; b < paths.length; b++) paths[b].setAttribute('d', d[b]);
+      },
+      // The word as it sits on the page before anything turns it: no depth, no perspective, one solid weight.
+      rest: function () {
+        var flat = '';
+        for (var i = 0; i < lines.length; i++) {
+          for (var j = 0; j < lines[i].length; j++) {
+            flat += (j ? 'L' : 'M') + f(lines[i][j][0]) + ' ' + f(lines[i][j][1]);
+          }
+        }
+        for (var b = 0; b < paths.length; b++) paths[b].setAttribute('d', b === PLAIN ? flat : '');
       }
     };
     return me;
@@ -181,7 +205,7 @@
 
   // ---- what moves them
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still) { each(function (w) { w.draw(0, 0); }); return; }      // flat and plain: every angle is zero at the start
+  if (still) { each(function (w) { w.rest(); }); return; }      // flat and plain
 
   function clamp(v) { return Math.max(-1, Math.min(1, v)); }
 
