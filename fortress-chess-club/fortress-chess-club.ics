@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//rossgoodwin.com//Fortress Chess Club//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:fortress-chess-club@rossgoodwin.com
+DTSTAMP:20261220T210000Z
+DTSTART;TZID=America/Los_Angeles:20261220T130000
+DTEND;TZID=America/Los_Angeles:20261220T160000
+RRULE:FREQ=MONTHLY;BYDAY=3SU
+SUMMARY:Fortress Chess Club
+LOCATION:Community Room\, Fort Bragg Library\, Fort Bragg\, CA
+URL:https://rossgoodwin.com/fortress-chess-club/
+END:VEVENT
+END:VCALENDAR
