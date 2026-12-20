@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortress Chess Club</title>
+<meta name="description" content="Fortress Chess Club meets the third Sunday of each month, 1 to 4 pm, in the Community Room at the Fort Bragg Library.">
+<meta name="author" content="Ross Goodwin">
+<meta property="og:title" content="Fortress Chess Club">
+<meta property="og:description" content="Third Sunday of each month, 1 to 4 pm. Community Room, Fort Bragg Library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rossgoodwin.com/fortress-chess-club/">
+<link rel="canonical" href="https://rossgoodwin.com/fortress-chess-club/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%23C0392B'/%3E%3Cpath fill='%23F2F1EF' d='M27 16h11v9h7v-9h10v9h7v-9h11v22l-7 7v24l7 9v8H27v-8l7-9V45l-7-7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2F1EF;
+  --card: #FFFFFF;
+  --ink: #1F1C1A;
+  --soft: #6B6560;
+  --line: #D2D7D3;
+  --red: #C0392B;
+  --red-dark: #96281B;
+  --sq-light: #F7F3EA;
+  --sq-dark: #D8CCB9;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Cousine', Courier, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: var(--red); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--red-dark); text-decoration: underline; }
+
+/* Pieces. Each <use> takes its colors from the element it sits in. */
+.piece { --fill: #FFFFFF; --stroke: var(--ink); --detail: var(--ink); }
+.piece.black { --fill: var(--ink); --stroke: var(--ink); --detail: var(--paper); }
+.piece.red { --fill: var(--red); --stroke: var(--red-dark); --detail: var(--paper); }
+.f { fill: var(--fill); stroke: var(--stroke); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.d { fill: none; stroke: var(--detail); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--detail); stroke: none; }
+
+/* Wall: a row of battlements across the top of the page */
+.wall {
+  height: 36px;
+  background:
+    linear-gradient(var(--red), var(--red)) top / 100% 15px no-repeat,
+    repeating-linear-gradient(90deg, var(--red) 0 22px, transparent 22px 44px) center top / 100% 100%;
+}
+
+header {
+  text-align: center;
+  padding: 34px 20px 8px;
+}
+.emblem { width: 132px; height: 132px; display: block; margin: 0 auto 10px; }
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 9.5vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+h1 span { display: block; }
+h1 .club { color: var(--red); }
+.place {
+  margin: 14px 0 0;
+  color: var(--soft);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 0 18px 40px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+}
+
+/* Meeting details */
+.meet { margin-top: 30px; display: grid; grid-template-columns: 1fr; }
+.meet > div { padding: 22px 22px 20px; }
+.meet > div + div { border-top: 1px solid var(--line); }
+.label {
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+.big { font-size: 1.32rem; font-weight: 700; margin: 0; line-height: 1.25; }
+.sub { margin: 4px 0 0; color: var(--soft); }
+@media (min-width: 640px) {
+  .meet { grid-template-columns: 1fr 1fr; }
+  .meet > div + div { border-top: 0; border-left: 1px solid var(--line); }
+}
+
+/* Next meeting */
+.next {
+  margin-top: 16px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  border-bottom-color: var(--red);
+  min-height: 178px;           /* holds its size while the dates fill in */
+}
+.next .label { color: #E8867B; }
+.next .big { font-size: 1.5rem; }
+.next .sub { color: #BDB6AE; }
+.next ul {
+  list-style: none; padding: 0; margin: 16px 0 0;
+  border-top: 1px solid #45403B; padding-top: 12px;
+  color: #BDB6AE; font-size: 0.92rem;
+}
+.next li + li { margin-top: 2px; }
+.next a { color: #F1A9A0; }
+.next .cal { margin: 14px 0 0; font-size: 0.92rem; }
+.live {
+  display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%;
+  background: #E74C3C; margin-right: 0.5em; vertical-align: 0.08em;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+/* The six pieces */
+.set {
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (min-width: 640px) { .set { grid-template-columns: repeat(6, 1fr); } }
+.set li {
+  text-align: center;
+  padding: 14px 4px 10px;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.set svg { width: 100%; max-width: 92px; height: auto; display: block; margin: 0 auto; transition: transform 0.25s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 92%; }
+.set li:hover svg, .set li:active svg, .set li:focus svg { transform: translateY(-9px) rotate(-4deg); }
+.set li:nth-child(even):hover svg, .set li:nth-child(even):active svg, .set li:nth-child(even):focus svg { transform: translateY(-9px) rotate(4deg); }
+.set li:hover .piece, .set li:active .piece, .set li:focus .piece { --fill: var(--red); --stroke: var(--red-dark); --detail: var(--paper); }
+.set b { display: block; margin-top: 8px; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.set i { display: block; font-style: normal; color: var(--soft); font-size: 0.78rem; }
+
+/* The board */
+.fortress { margin-top: 44px; padding: 22px; }
+.fortress h2 {
+  margin: 0 0 4px; font-size: 1.32rem; text-transform: uppercase; letter-spacing: 0.06em;
+}
+.fortress p { margin: 10px 0 0; }
+.boardwrap { margin: 18px auto 0; max-width: 520px; }
+.board { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 2px; background: var(--sq-light); }
+.board .dk { fill: var(--sq-dark); }
+.board .coord { font-family: 'Cousine', Courier, monospace; font-size: 3.1px; fill: var(--soft); }
+.board .mv { transition: transform 0.7s cubic-bezier(.5,0,.2,1); }
+.board .hl { fill: var(--red); opacity: 0; transition: opacity 0.4s; }
+.board .hl.on { opacity: 0.2; }
+.moves { margin: 12px 0 0; text-align: center; color: var(--soft); font-size: 0.92rem; min-height: 1.5em; }
+.moves b { color: var(--ink); }
+
+footer {
+  text-align: center; color: var(--soft); font-size: 0.85rem;
+  padding: 6px 20px 46px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live { animation: none; }
+  .set svg, .board .mv, .board .hl { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Piece drawings. viewBox 0 0 100 100 each. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="pawn" viewBox="0 0 100 100">
+      <path class="f" d="M39 46c1 14-11 21-13 36h48c-2-15-14-22-13-36z"/>
+      <path class="f" d="M34 40h32a3.5 3.5 0 0 1 0 7H34a3.5 3.5 0 0 1 0-7z"/>
+      <circle class="f" cx="50" cy="27" r="13.5"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+    </symbol>
+
+    <symbol id="rook" viewBox="0 0 100 100">
+      <path class="f" d="M27 12h11v9h7v-9h10v9h7v-9h11v23l-7 7H34l-7-7z"/>
+      <path class="f" d="M34 42h32l3 40H31z"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+      <path class="d" d="M31 31h38"/>
+      <path class="d" d="M50 52v11"/>
+    </symbol>
+
+    <symbol id="knight" viewBox="0 0 100 100">
+      <path class="f" d="M30 82c0-15 11-22 14-33c-5 5-11 8-17 8c-4 0-8-4-8-9c5-9 13-17 18-27l-2-13l11 8c20 1 31 17 31 39c0 10-3 19-3 27z"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+      <circle class="dot" cx="39.5" cy="29.5" r="2.6"/>
+      <path class="d" d="M24.5 47.5l3 2.5"/>
+      <path class="d" d="M56 23c12 5 17 18 16 34"/>
+    </symbol>
+
+    <symbol id="bishop" viewBox="0 0 100 100">
+      <path class="f" d="M40 62c-1 8-8 12-10 20h40c-2-8-9-12-10-20z"/>
+      <path class="f" d="M50 16c-10 9-17 19-17 29c0 8 5 13 9 15h16c4-2 9-7 9-15c0-10-7-20-17-29z"/>
+      <path class="f" d="M36 58h28a3.2 3.2 0 0 1 0 6.4H36a3.2 3.2 0 0 1 0-6.4z"/>
+      <circle class="f" cx="50" cy="12" r="5.2"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+      <path class="d" d="M53 27L43 42"/>
+    </symbol>
+
+    <symbol id="queen" viewBox="0 0 100 100">
+      <path class="f" d="M30 60L18 26l17 17l5-25l10 23l10-23l5 25l17-17L70 60z"/>
+      <path class="f" d="M30 60h40l4 22H26z"/>
+      <circle class="f" cx="18" cy="23" r="5"/>
+      <circle class="f" cx="40" cy="14" r="5"/>
+      <circle class="f" cx="60" cy="14" r="5"/>
+      <circle class="f" cx="82" cy="23" r="5"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+      <path class="d" d="M31 67h38"/>
+    </symbol>
+
+    <symbol id="king" viewBox="0 0 100 100">
+      <path class="f" d="M46.5 5h7v7h7v7h-7v10h-7V19h-7v-7h7z"/>
+      <path class="f" d="M50 30c-9-8-28-6-28 9c0 9 6 15 9 21h38c3-6 9-12 9-21c0-15-19-17-28-9z"/>
+      <path class="f" d="M31 60h38l4 22H27z"/>
+      <path class="f" d="M22 82h56a4 4 0 0 1 4 4v6H18v-6a4 4 0 0 1 4-4z"/>
+      <path class="d" d="M50 32v26"/>
+      <path class="d" d="M32 67h36"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wall" aria-hidden="true"></div>
+
+<header>
+  <svg class="emblem piece red" viewBox="0 0 100 100" role="img" aria-label="A rook">
+    <use href="#rook"/>
+  </svg>
+  <h1><span>Fortress</span><span class="club">Chess Club</span></h1>
+  <p class="place">Fort Bragg, California</p>
+</header>
+
+<main>
+
+  <section class="card meet" aria-label="Meeting details">
+    <div>
+      <p class="label">When</p>
+      <p class="big">Third Sunday of each month</p>
+      <p class="sub">1 to 4 pm</p>
+    </div>
+    <div>
+      <p class="label">Where</p>
+      <p class="big">Fort Bragg Library</p>
+      <p class="sub">In the Community Room</p>
+    </div>
+  </section>
+
+  <section class="card next" aria-live="polite">
+    <p class="label" id="next-label">Next meeting</p>
+    <p class="big" id="next-date">The third Sunday of this month</p>
+    <p class="sub" id="next-sub">1 to 4 pm, Community Room</p>
+    <ul id="after"></ul>
+    <p class="cal"><a href="fortress-chess-club.ics">Add the club to your calendar</a></p>
+  </section>
+
+  <ul class="set" aria-label="The pieces">
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#king"/></svg><b>King</b><i>K</i></li>
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#queen"/></svg><b>Queen</b><i>Q</i></li>
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#rook"/></svg><b>Rook</b><i>R</i></li>
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#bishop"/></svg><b>Bishop</b><i>B</i></li>
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#knight"/></svg><b>Knight</b><i>N</i></li>
+    <li tabindex="0"><svg class="piece" viewBox="0 0 100 100" aria-hidden="true"><use href="#pawn"/></svg><b>Pawn</b><i>&nbsp;</i></li>
+  </ul>
+
+  <section class="card fortress">
+    <h2>A fortress</h2>
+    <p>Chess players also use the word for a kind of draw. The side with less material sets up a position the other side has no way to break, however long the game goes on.</p>
+    <p>Here White has an extra bishop and an extra pawn and still can't win. The pawn needs h8 to become a queen, the bishop only travels on light squares, and h8 is dark. Black's king steps between h8 and g8 for as long as White cares to try.</p>
+    <div class="boardwrap">
+      <svg class="board" id="board" viewBox="0 0 80 80" role="img" aria-label="Chessboard. White: king on g5, bishop on d3, pawn on h5. Black: king on h8.">
+        <g id="squares"></g>
+        <rect class="hl" id="hl-a" width="10" height="10"/>
+        <rect class="hl" id="hl-b" width="10" height="10"/>
+        <g id="coords"></g>
+        <g class="mv piece" id="wk"><svg width="10" height="10" viewBox="0 0 100 100"><use href="#king"/></svg></g>
+        <g class="mv piece" id="wp"><svg width="10" height="10" viewBox="0 0 100 100"><use href="#pawn"/></svg></g>
+        <g class="mv piece" id="wb"><svg width="10" height="10" viewBox="0 0 100 100"><use href="#bishop"/></svg></g>
+        <g class="mv piece black" id="bk"><svg width="10" height="10" viewBox="0 0 100 100"><use href="#king"/></svg></g>
+      </svg>
+      <p class="moves" id="moves" aria-hidden="true">&nbsp;</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>A page on <a href="https://rossgoodwin.com/">rossgoodwin.com</a></p>
+</footer>
+
+<script>
+(function () {
+  // ---- Next meeting: the third Sunday of the month, 1 to 4 pm Pacific ----
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function pacificNow() {
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles', hourCycle: 'h23',
+        year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric'
+      }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = parseInt(p.value, 10); });
+    } catch (e) {
+      var d = new Date();
+      parts = { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: d.getHours() };
+    }
+    return parts;
+  }
+
+  function thirdSunday(year, month) {            // month 0-11
+    var firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay();
+    return 1 + ((7 - firstDow) % 7) + 14;
+  }
+
+  function label(year, month, day) {
+    return 'Sunday, ' + MONTHS[month] + ' ' + day + ', ' + year;
+  }
+
+  var now = pacificNow();
+  var y = now.year, m = now.month - 1;
+  var day = thirdSunday(y, m);
+  var state = 'future';
+  if (now.day === day && now.hour < 13) state = 'today';
+  else if (now.day === day && now.hour < 16) state = 'now';
+  else if (now.day >= day) { m += 1; if (m > 11) { m = 0; y += 1; } day = thirdSunday(y, m); }
+
+  var elLabel = document.getElementById('next-label');
+  var elDate = document.getElementById('next-date');
+  var elSub = document.getElementById('next-sub');
+  if (state === 'now') {
+    elLabel.innerHTML = '<span class="live"></span>Meeting now';
+    elDate.textContent = 'Today until 4 pm';
+    elSub.textContent = 'Community Room, Fort Bragg Library';
+  } else if (state === 'today') {
+    elLabel.textContent = 'Next meeting';
+    elDate.textContent = 'Today at 1 pm';
+    elSub.textContent = label(y, m, day) + '. Community Room';
+  } else {
+    elDate.textContent = label(y, m, day);
+  }
+
+  var after = document.getElementById('after');
+  var yy = y, mm = m;
+  for (var i = 0; i < 3; i++) {
+    mm += 1; if (mm > 11) { mm = 0; yy += 1; }
+    var li = document.createElement('li');
+    li.textContent = (i === 0 ? 'Then ' : '') + MONTHS[mm] + ' ' + thirdSunday(yy, mm) + (yy !== y ? ', ' + yy : '');
+    after.appendChild(li);
+  }
+
+  // ---- Board ----
+  var NS = 'http://www.w3.org/2000/svg';
+  var squares = document.getElementById('squares');
+  var coords = document.getElementById('coords');
+  for (var r = 0; r < 8; r++) {
+    for (var f = 0; f < 8; f++) {
+      if ((r + f) % 2 === 1) {
+        var sq = document.createElementNS(NS, 'rect');
+        sq.setAttribute('x', f * 10); sq.setAttribute('y', r * 10);
+        sq.setAttribute('width', 10); sq.setAttribute('height', 10);
+        sq.setAttribute('class', 'dk');
+        squares.appendChild(sq);
+      }
+    }
+    var rank = document.createElementNS(NS, 'text');
+    rank.setAttribute('x', 0.7); rank.setAttribute('y', r * 10 + 3.2);
+    rank.setAttribute('class', 'coord'); rank.textContent = 8 - r;
+    coords.appendChild(rank);
+    var file = document.createElementNS(NS, 'text');
+    file.setAttribute('x', r * 10 + 7.4); file.setAttribute('y', 79.1);
+    file.setAttribute('class', 'coord'); file.textContent = 'abcdefgh'.charAt(r);
+    coords.appendChild(file);
+  }
+
+  function xy(square) {
+    return [(square.charCodeAt(0) - 97) * 10, (8 - parseInt(square.charAt(1), 10)) * 10];
+  }
+  function place(id, square) {
+    var p = xy(square);
+    document.getElementById(id).style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+  }
+  function highlight(from, to) {
+    var a = document.getElementById('hl-a'), b = document.getElementById('hl-b');
+    var pa = xy(from), pb = xy(to);
+    a.setAttribute('x', pa[0]); a.setAttribute('y', pa[1]); a.classList.add('on');
+    b.setAttribute('x', pb[0]); b.setAttribute('y', pb[1]); b.classList.add('on');
+  }
+
+  place('wk', 'g5'); place('wp', 'h5'); place('wb', 'd3'); place('bk', 'h8');
+
+  // Black shuffles, White probes, nothing changes.
+  var loop = [
+    ['bk', 'h8', 'g8', 'Kg8'],
+    ['wb', 'd3', 'c4', 'Bc4+'],
+    ['bk', 'g8', 'h8', 'Kh8'],
+    ['wb', 'c4', 'd3', 'Bd3']
+  ];
+  var step = 0, count = 0;
+  var moves = document.getElementById('moves');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function tick() {
+    var mv = loop[step];
+    place(mv[0], mv[2]);
+    highlight(mv[1], mv[2]);
+    var black = mv[0] === 'bk';
+    if (black) count += 1;
+    moves.innerHTML = 'Move ' + count + (black ? ' \u2026 ' : '. ') + '<b>' + mv[3] + '</b>';
+    step = (step + 1) % loop.length;
+  }
+
+  if (still) {
+    moves.textContent = 'Black to move. Kg8, then back to h8.';
+  } else {
+    moves.textContent = 'Black to move';
+    setInterval(tick, 1900);
+  }
+})();
+</script>
+</body>
+</html>

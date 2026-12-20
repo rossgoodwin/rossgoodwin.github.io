@@ -3,7 +3,7 @@
   <!-- Every URL here is labeled in plain words at https://rossgoodwin.com/sitemap/ -->
   <url>
     <loc>https://rossgoodwin.com/</loc>
-    <lastmod>2026-12-05T19:08:13-08:00</lastmod>
+    <lastmod>2026-12-17T01:43:51+00:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/10000sonnets.pdf</loc>
@@ -138,6 +138,10 @@
     <lastmod>2014-06-14T12:49:37-07:00</lastmod>
   </url>
   <url>
+    <loc>https://rossgoodwin.com/fortress-chess-club/</loc>
+    <lastmod>2026-12-20T21:14:46+00:00</lastmod>
+  </url>
+  <url>
     <loc>https://rossgoodwin.com/fourohfour.pdf</loc>
     <lastmod>2015-06-18T11:09:27-04:00</lastmod>
   </url>
@@ -181,6 +185,42 @@
   <url>
     <loc>https://rossgoodwin.com/IamA-Proof/</loc>
     <lastmod>2020-09-17T13:33:44-07:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/blog.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/chess.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/contact.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/essays.svg</loc>
+    <lastmod>2026-12-11T18:54:07+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/github.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/insta.svg</loc>
+    <lastmod>2026-12-11T18:54:07+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/old.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/photoblog.svg</loc>
+    <lastmod>2026-12-11T19:51:52+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://rossgoodwin.com/icons/twitter.svg</loc>
+    <lastmod>2026-12-11T18:54:07+00:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/infinite_splendour.pdf</loc>
@@ -264,7 +304,7 @@
   </url>
   <url>
     <loc>https://rossgoodwin.com/sitemap/</loc>
-    <lastmod>2026-12-08T08:22:25-08:00</lastmod>
+    <lastmod>2026-12-20T21:14:46+00:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/sonnetizer/</loc>

@@ -50,7 +50,9 @@
   "RFO_Ad.pdf",
   "jack/*",
   "glass/*",
-  "OPPC/*"
+  "OPPC/*",
+  "fortress-chess-club/*.ics",
+  "icons/*"
  ],
  "labels": {
   "yeti/index.html": {
@@ -326,6 +328,12 @@
    "year": 2026,
    "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version.",
    "xml_desc": true
+  },
+  "fortress-chess-club/index.html": {
+   "title": "Fortress Chess Club",
+   "section": "projects",
+   "year": 2026,
+   "desc": "A chess club in Fort Bragg, California: third Sunday of each month, 1 to 4 pm, in the Community Room at the Fort Bragg Library."
   }
  },
  "pages": [
