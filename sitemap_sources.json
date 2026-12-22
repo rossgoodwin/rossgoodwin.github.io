@@ -55,6 +55,11 @@
   "icons/*"
  ],
  "labels": {
+  "coward.pdf": {
+   "title": "President Donald J. Trump is a coward",
+   "section": "writing",
+   "year": 2026
+  },
   "yeti/index.html": {
    "title": "The Kandahar Yeti",
    "section": "projects",
