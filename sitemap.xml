@@ -3,7 +3,7 @@
   <!-- Every URL here is labeled in plain words at https://rossgoodwin.com/sitemap/ -->
   <url>
     <loc>https://rossgoodwin.com/</loc>
-    <lastmod>2026-12-17T01:43:51+00:00</lastmod>
+    <lastmod>2026-12-23T18:13:40Z</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/10000sonnets.pdf</loc>
@@ -167,6 +167,10 @@
     <lastmod>2026-12-23T10:15:00-08:00</lastmod>
   </url>
   <url>
+    <loc>https://rossgoodwin.com/glass/android/terms</loc>
+    <lastmod>2026-12-23T12:00:00-08:00</lastmod>
+  </url>
+  <url>
     <loc>https://rossgoodwin.com/glass/privacy</loc>
     <lastmod>2026-12-05T19:02:10-08:00</lastmod>
   </url>
@@ -280,7 +284,7 @@
   </url>
   <url>
     <loc>https://rossgoodwin.com/sitemap/</loc>
-    <lastmod>2026-12-23T10:15:00-08:00</lastmod>
+    <lastmod>2026-12-23T18:13:40Z</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/sonnetizer/</loc>
