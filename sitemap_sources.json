@@ -4,7 +4,7 @@
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
   "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo. Also the four glass/ pages from this repo, listed here so the sitemap gives their addresses without .html.",
   "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags.",
-  "repos": "Public, non-fork repos of Ross's that serve no page here. Shown on /sitemap/ only, linked to GitHub. Left off: foobarbazbot (empty) and word2vec (a copy of Google's code). Move a repo to \"pages\" if it turns out to serve a page at rossgoodwin.com/<repo>/. Exception: hmap is in both lists, at Ross's request. An optional \"coauthor\" (name, url) adds a linked credit."
+  "repos": "Public, non-fork repos of Ross's that serve no page here. Shown on /sitemap/ only, linked to GitHub. Left off: foobarbazbot (empty) and word2vec (a copy of Google's code). Move a repo to \"pages\" if it turns out to serve a page at rossgoodwin.com/<repo>/. Exception: hmap is in both lists, at Ross's request. An optional \"coauthor\" (name, url) adds a linked credit, here and in \"pages\"."
  },
  "exclude": [
   ".well-known/*",
@@ -631,10 +631,14 @@
   {
    "path": "hmap/",
    "title": "Hmap",
-   "lastmod": "2014-06-12T19:31:26-07:00",
+   "lastmod": "2026-12-26T01:48:19-08:00",
    "year": 2014,
    "section": "projects",
-   "desc": "A script that remaps one image's colors onto another's histogram."
+   "desc": "A script that remaps one image's colors onto another's histogram.",
+   "coauthor": {
+    "name": "Anthony Kesich",
+    "url": "https://www.recidiviz.org/team/anthony-kesich"
+   }
   },
   {
    "path": "followcreatives/",
@@ -667,7 +671,11 @@
    "year": 2014,
    "date": "2014-08-31",
    "section": "hypertext",
-   "desc": "A script that moves one image's colors onto another."
+   "desc": "A script that moves one image's colors onto another.",
+   "coauthor": {
+    "name": "Anthony Kesich",
+    "url": "https://www.recidiviz.org/team/anthony-kesich"
+   }
   },
   {
    "path": "www.thehypertext.com/2014/08/31/poetizer/",

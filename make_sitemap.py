@@ -15,7 +15,8 @@ Two sources feed both outputs:
 A third list, "repos", names public repos, mostly ones that serve no page
 here. They show on /sitemap/ only, in their own section linking to GitHub,
 and stay out of sitemap.xml, which lists rossgoodwin.com addresses alone.
-A repo with a "coauthor" (name and url) gets a linked credit after its desc.
+Any "pages" or "repos" entry with a "coauthor" (name and url) gets a linked
+credit after its desc.
 
 Dates come from git history, so run this in a full clone, not a shallow one.
 """
@@ -145,6 +146,17 @@ def write_xml(entries):
         out.write("\n".join(lines) + "\n")
 
 
+def desc_block(e):
+    text = html.escape(e.get("desc", ""))
+    if e.get("coauthor"):
+        co = e["coauthor"]
+        text += (
+            f' Co-written with <a href="{html.escape(co["url"])}">'
+            f'{html.escape(co["name"])}</a>.'
+        )
+    return f'<div class="desc">{text.strip()}</div>' if text else ""
+
+
 def item(e):
     href = "/" + quote(e["path"])
     meta = []
@@ -155,7 +167,7 @@ def item(e):
     if e.get("file"):
         meta.append(e["file"])
     meta_html = f' <span class="meta">{html.escape(" · ".join(meta))}</span>' if meta else ""
-    desc_html = f'<div class="desc">{html.escape(e["desc"])}</div>' if e.get("desc") else ""
+    desc_html = desc_block(e)
     return f'<li><a href="{href}">{html.escape(e["title"])}</a>{meta_html}{desc_html}</li>'
 
 
@@ -166,14 +178,7 @@ def repo_block():
     items = []
     for r in sorted(repos, key=lambda r: (-r["year"], r["title"].lower())):
         href = html.escape(GITHUB + quote(r["name"]))
-        text = html.escape(r.get("desc", ""))
-        if r.get("coauthor"):
-            co = r["coauthor"]
-            text += (
-                f' Co-written with <a href="{html.escape(co["url"])}">'
-                f'{html.escape(co["name"])}</a>.'
-            )
-        desc = f'<div class="desc">{text.strip()}</div>' if text else ""
+        desc = desc_block(r)
         items.append(
             f'<li><a href="{href}">{html.escape(r["title"])}</a>'
             f' <span class="meta">{r["year"]}</span>{desc}</li>'
