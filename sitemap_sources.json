@@ -4,7 +4,7 @@
   "labels": "Titles, sections and years for repo files. Unlabeled files still go in, under their filename, sorted by type.",
   "pages": "Pages served at rossgoodwin.com/<repo>/ from other repos. Edit by hand when a project page goes up or comes down. Rule: nothing made before 2014, nothing on its own domain, nothing that names a private repo. Also the four glass/ pages from this repo, listed here so the sitemap gives their addresses without .html.",
   "desc": "Every entry carries a one-line desc. It shows on /sitemap/. Labels with \"xml_desc\": true also carry it into sitemap.xml as a comment inside their <url>, since Search Console rejects custom tags.",
-  "repos": "Public, non-fork repos of Ross's that serve no page here. Shown on /sitemap/ only, linked to GitHub. Left off: foobarbazbot (empty) and word2vec (a copy of Google's code). Move a repo to \"pages\" if it turns out to serve a page at rossgoodwin.com/<repo>/."
+  "repos": "Public, non-fork repos of Ross's that serve no page here. Shown on /sitemap/ only, linked to GitHub. Left off: foobarbazbot (empty) and word2vec (a copy of Google's code). Move a repo to \"pages\" if it turns out to serve a page at rossgoodwin.com/<repo>/. Exception: hmap is in both lists, at Ross's request. An optional \"coauthor\" (name, url) adds a linked credit."
  },
  "exclude": [
   ".well-known/*",
@@ -1276,6 +1276,16 @@
    "title": "Poetizer",
    "year": 2014,
    "desc": "Writes free or fixed verse from any text, using Markov chains, rhyme and meter."
+  },
+  {
+   "name": "hmap",
+   "title": "Hmap",
+   "year": 2014,
+   "desc": "Remaps one image's colors onto another's histogram, in Python.",
+   "coauthor": {
+    "name": "Anthony Kesich",
+    "url": "https://www.recidiviz.org/team/anthony-kesich"
+   }
   },
   {
    "name": "lyricist",

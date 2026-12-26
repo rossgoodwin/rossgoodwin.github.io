@@ -12,9 +12,10 @@ Two sources feed both outputs:
   2. The "pages" list in sitemap_sources.json: pages that other repos
      serve at rossgoodwin.com/<repo>/. Edit it by hand.
 
-A third list, "repos", names public repos that serve no page here. They
-show on /sitemap/ only, in their own section linking to GitHub, and stay
-out of sitemap.xml, which lists rossgoodwin.com addresses alone.
+A third list, "repos", names public repos, mostly ones that serve no page
+here. They show on /sitemap/ only, in their own section linking to GitHub,
+and stay out of sitemap.xml, which lists rossgoodwin.com addresses alone.
+A repo with a "coauthor" (name and url) gets a linked credit after its desc.
 
 Dates come from git history, so run this in a full clone, not a shallow one.
 """
@@ -165,14 +166,21 @@ def repo_block():
     items = []
     for r in sorted(repos, key=lambda r: (-r["year"], r["title"].lower())):
         href = html.escape(GITHUB + quote(r["name"]))
-        desc = f'<div class="desc">{html.escape(r["desc"])}</div>' if r.get("desc") else ""
+        text = html.escape(r.get("desc", ""))
+        if r.get("coauthor"):
+            co = r["coauthor"]
+            text += (
+                f' Co-written with <a href="{html.escape(co["url"])}">'
+                f'{html.escape(co["name"])}</a>.'
+            )
+        desc = f'<div class="desc">{text.strip()}</div>' if text else ""
         items.append(
             f'<li><a href="{href}">{html.escape(r["title"])}</a>'
             f' <span class="meta">{r["year"]}</span>{desc}</li>'
         )
     return (
         f'<section class="card">\n<h2>On GitHub <span class="count">{len(repos)}</span></h2>\n'
-        f'<p class="note">Public code with no page on this site.</p>\n'
+        f'<p class="note">Public code, mostly without a page on this site.</p>\n'
         f"<ul>\n" + "\n".join(items) + "\n</ul>\n</section>"
     )
 
