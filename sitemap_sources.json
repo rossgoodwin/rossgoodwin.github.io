@@ -56,6 +56,12 @@
   "icons/*"
  ],
  "labels": {
+  "pacifist.pdf": {
+   "title": "I, Ross Goodwin, am a pacifist.",
+   "section": "writing",
+   "year": 2026,
+   "desc": "A one-page certificate that repeats its title thousands of times."
+  },
   "how_i_beat_magnus_carlsen.pdf": {
    "title": "How I Beat Magnus Carlsen (screenplay)",
    "section": "writing",
