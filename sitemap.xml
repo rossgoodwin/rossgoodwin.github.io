@@ -3,7 +3,7 @@
   <!-- Every URL here is labeled in plain words at https://rossgoodwin.com/sitemap/ -->
   <url>
     <loc>https://rossgoodwin.com/</loc>
-    <lastmod>2026-12-23T19:01:58+00:00</lastmod>
+    <lastmod>2026-12-30T19:55:14+00:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/10000sonnets.pdf</loc>
@@ -243,6 +243,10 @@
     <lastmod>2026-12-05T23:17:12-08:00</lastmod>
   </url>
   <url>
+    <loc>https://rossgoodwin.com/pacifist.pdf</loc>
+    <lastmod>2026-12-30T12:42:51-08:00</lastmod>
+  </url>
+  <url>
     <loc>https://rossgoodwin.com/paletteknife/</loc>
     <lastmod>2015-07-28T10:23:55-04:00</lastmod>
   </url>
@@ -284,7 +288,7 @@
   </url>
   <url>
     <loc>https://rossgoodwin.com/sitemap/</loc>
-    <lastmod>2026-12-28T09:52:22-08:00</lastmod>
+    <lastmod>2026-12-30T19:55:14+00:00</lastmod>
   </url>
   <url>
     <loc>https://rossgoodwin.com/sonnetizer/</loc>
