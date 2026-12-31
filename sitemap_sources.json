@@ -1108,6 +1108,14 @@
    "year": 2026,
    "section": "projects",
    "desc": "A horror mod for Skyrim Special Edition: drink too many Cure Common Disease potions and the Hat Man comes to see you. Idea by Ross's brother Graham."
+  },
+  {
+   "path": "hatman-fo4/",
+   "title": "The Hat Man: Quiet Night",
+   "lastmod": "2026-12-31T11:40:00-08:00",
+   "year": 2026,
+   "section": "projects",
+   "desc": "A horror mod for Fallout 4 about children's cough syrup, set in a pre-war children's ward. Idea by Ross's brother Graham."
   }
  ],
  "repos": [
