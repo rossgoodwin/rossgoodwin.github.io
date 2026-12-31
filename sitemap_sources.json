@@ -1100,6 +1100,14 @@
    "year": 2026,
    "section": "projects",
    "desc": "A short point-and-click adventure in the browser: Napoleon looking for a way off Elba in 1815."
+  },
+  {
+   "path": "hatman-skyrim/",
+   "title": "The Hat Man",
+   "lastmod": "2026-12-31T11:20:00-08:00",
+   "year": 2026,
+   "section": "projects",
+   "desc": "A horror mod for Skyrim Special Edition: drink too many Cure Common Disease potions and the Hat Man comes to see you. Idea by Ross's brother Graham."
   }
  ],
  "repos": [
