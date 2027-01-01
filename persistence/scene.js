@@ -222,7 +222,7 @@ function drawHands(which){
 function hex(h){return [parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255,1]}
 function prog(v,f){var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(s){var h=gl.createShader(s[0]);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s[1]);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});
   ['aP','aU','aC'].forEach(function(n,i){gl.bindAttribLocation(p,i,n)});gl.linkProgram(p);var u={};for(var i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){var nm=gl.getActiveUniform(p,i).name;u[nm.replace('[0]','')]=gl.getUniformLocation(p,nm)}return {p:p,u:u}}
-var NOISE='uniform float uSeed;float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+uSeed*.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.37+p.y*7.1);}'+
+var NOISE='uniform float uSeed;float sq(float x){return x*x;}float h2(vec2 p){p=fract(p*vec2(.1031,.1030)+uSeed*.137);p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.37+p.y*7.1);}'+
 'float vn(vec2 p,float per){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=mod(i.x,per),b=mod(i.x+1.,per);return mix(mix(h2(vec2(a,i.y)),h2(vec2(b,i.y)),f.x),mix(h2(vec2(a,i.y+1.)),h2(vec2(b,i.y+1.)),f.x),f.y);}'+
 // noise over the full turn: n cells around the circle, seamless behind you
 'float pn(float x,float y,float n){return vn(vec2(x/6990.*n,y),n);}'+
@@ -242,20 +242,20 @@ vec3 sky(float x,float y){
   return c;}
 vec3 clouds(float x,float y,vec3 c){ // brushed cirrus, sheared and drifting downwind
   float d=uW.x*1.6+T*1.2,a=fb(x-d,y*.045-T*.003,60.),b=fb(x-d*1.5+300.*a,y*.22+T*.004,150.),f=fb(x-d*.7,y*.5,340.);
-  c*=1.+(f-.5)*.1*smoothstep(1.7,.7,uPx);c=mix(c,c*vec3(1.13,1.08,.98)+.02,smoothstep(.5,.78,a*.6+b*.5)*.55);c=mix(c,c*vec3(.88,.95,1.),smoothstep(.55,.25,b)*.35);return c;}
+  c*=1.+(f-.5)*.1*(1.-smoothstep(.7,1.7,uPx));c=mix(c,c*vec3(1.13,1.08,.98)+.02,smoothstep(.5,.78,a*.6+b*.5)*.55);c=mix(c,c*vec3(.88,.95,1.),(1.-smoothstep(.25,.55,b))*.35);return c;}
 float sd(float x,float c){return mod(x-c+3495.,WW)-3495.;}
 float shore(float x){float a=sd(x,582.)+582.;
   float y=262.;y=mix(242.,261.,smoothstep(290.,560.,a));y=mix(262.,y,smoothstep(200.,290.,a));
-  y=mix(y,196.,smoothstep(1720.,1990.,a));y=mix(y,196.,smoothstep(-760.,-1750.,a));return y;}
+  y=mix(y,196.,smoothstep(1720.,1990.,a));y=mix(y,196.,(1.-smoothstep(-1750.,-760.,a)));return y;}
 vec3 sea(float x,float y,out float gl){
   float v=max(y-193.,.6),d=2.3*F/v,th=x/F,foot=d*uPx/F*1.2+d*uPx/v*.35;vec2 P=d*vec2(sin(th),cos(th));
   float s=0.,c0=uW.w;
   // wind sea and swell: 18 waves, JONSWAP heights, each running at the speed deep water allows, w*w = g*k
   for(int i=0;i<18;i++){float f=float(i),L=.9*pow(1.32,f),k=6.2832/L,an=(h2(vec2(f,3.))-.5)*2.4+c0,om=sqrt(9.81*k),op=.87*9.81/(max(uW.z,2.5)+3.),S_=exp(-1.25*pow(op/om,4.))*pow(op/om,1.1);
-    vec2 D=vec2(sin(an),-cos(an));float at=exp(-pow(k*foot*.42,2.));s+=at*S_*.5*cos(k*dot(D,P)-om*T*.999+6.28*h2(vec2(f,9.)));}
+    vec2 D=vec2(sin(an),-cos(an));float at=exp(-sq(k*foot*.42));s+=at*S_*.5*cos(k*dot(D,P)-om*T*.999+6.28*h2(vec2(f,9.)));}
   s*=.34;gl=s;
   float t=clamp((y-194.)/75.,0.,1.);vec3 c=mix(H(0x79bcc2),H(0xa3cdcb),smoothstep(0.,.25,t));c=mix(c,H(0xc5d8d0),smoothstep(.25,.6,t));c=mix(c,H(0xa5c9c9),smoothstep(.6,.85,t));c=mix(c,H(0x86b4b8),smoothstep(.85,1.,t));
-  float a=sd(x,582.)+582.;c=mix(c,H(0xe4ece4),.6*exp(-pow((a-430.)/260.,2.))*exp(-pow((y-232.)/17.,2.)));
+  float a=sd(x,582.)+582.;c=mix(c,H(0xe4ece4),.6*exp(-sq((a-430.)/260.))*exp(-sq((y-232.)/17.)));
   float br=fb(x+s*30.,y*.55-T*.05,420.);c*=1.+(br-.5)*.16;
   c+=s*vec3(.34,.33,.3);c+=vec3(.5,.47,.38)*smoothstep(.55,1.2,s+.5*pn(x*1.+T*9.,y*.9+T*.6,2300.))*.5;return c;}
 float ridge(float x,float n,float s){return fb(x,s,n)*.6+.4*(1.-abs(2.*pn(x,s+9.,n*2.3)-1.));}
@@ -265,9 +265,9 @@ void main(){
   if(y>HZ0){float g;c=sea(x,y,g);}
   // far hills, near hills, and the mountain behind you
   float m=sd(x,4020.);
-  float e1=smoothstep(1420.,2300.,a)+smoothstep(-900.,-2000.,a),e2=smoothstep(1650.,2700.,a)+smoothstep(-1250.,-2350.,a),e3=exp(-pow(abs(m)/1050.,2.4));
+  float e1=smoothstep(1420.,2300.,a)+(1.-smoothstep(-2000.,-900.,a)),e2=smoothstep(1650.,2700.,a)+(1.-smoothstep(-2350.,-1250.,a)),e3=exp(-pow(abs(m)/1050.,2.4));
   float y1=196.-e1*(14.+62.*ridge(x,34.,2.)),y2=197.-e2*(8.+58.*ridge(x,58.,5.)),pk=(1.-pow(abs(m-60.)/1500.,.85)),y3=197.-e3*max(0.,(196.*pk*(.72+.42*ridge(x,40.,8.))+14.*(fb(x,4.,420.)-.5)));
-  float rim=exp(-pow(m/900.,2.)),tx=fb(x+y*1.3,y*.12,600.),tz=fb(x-y*.7,y*.35,1300.);
+  float rim=exp(-sq(m/900.)),tx=fb(x+y*1.3,y*.12,600.),tz=fb(x-y*.7,y*.35,1300.);
   float sh=shore(x),up=1.-smoothstep(195.5,196.5,y)*step(199.,sh);
   float f1=smoothstep(-aa,aa,y-y1)*step(.001,e1)*up;c=mix(c,mix(H(0x8d8a70),H(0xb59a63),rim)*(.78+.4*tx)*mix(1.,.72,smoothstep(y1,198.,y)),f1);
   c+=f1*rim*vec3(.5,.34,.12)*exp(-max(0.,y-y1)/3.5)*.8;
@@ -277,15 +277,15 @@ void main(){
   c=mix(c,hc,f2);c+=f2*vec3(.4,.26,.09)*exp(-max(0.,y-y2)/2.5)*(.25+.75*rim)*.7;
   // the beach, with the swash running up it and draining away
   float sw=1.7*sin(T*.71+2.*pn(x,T*.11,90.)*6.)+1.1*sin(T*.43+x*.011+1.)+1.5*(pn(x,T*.35,240.)-.5);sw*=step(sh,255.)+step(255.,sh);float ed=sh+sw*smoothstep(197.,240.,sh);
-  float wet=smoothstep(ed+5.,ed,y)*smoothstep(ed-1.,ed,y);
+  float wet=(1.-smoothstep(ed,ed+5.,y))*smoothstep(ed-1.,ed,y);
   float g=smoothstep(-aa,aa,y-ed);
   float u=clamp((y-max(sh-3.,196.))/560.,0.,1.);
   vec3 L=mix(H(0xb06c14),H(0x8a5813),smoothstep(0.,.03,u));L=mix(L,H(0x664612),smoothstep(.03,.09,u));L=mix(L,H(0x533b12),smoothstep(.09,.2,u));L=mix(L,H(0x33240f),smoothstep(.2,.3,u));L=mix(L,H(0x1d150e),smoothstep(.3,.42,u));L=mix(L,H(0x150f0d),smoothstep(.42,.7,u));L=mix(L,H(0x0f0b0b),smoothstep(.7,1.,u));
-  L=mix(L,L*vec3(1.15,1.12,1.),.5*exp(-pow((a-690.)/520.,2.)-pow((y-330.)/40.,2.)));L=mix(L,H(0x1b120c),.7*exp(-pow((a-560.)/110.,2.)-pow((y-420.)/95.,2.)));L=mix(L,H(0x130e0c),.8*exp(-pow((a-1120.)/180.,2.)-pow((y-430.)/75.,2.)));
+  L=mix(L,L*vec3(1.15,1.12,1.),.5*exp(-sq((a-690.)/520.)-sq((y-330.)/40.)));L=mix(L,H(0x1b120c),.7*exp(-sq((a-560.)/110.)-sq((y-420.)/95.)));L=mix(L,H(0x130e0c),.8*exp(-sq((a-1120.)/180.)-sq((y-430.)/75.)));
   float away=smoothstep(1500.,2800.,abs(a-582.));L=mix(L,L*vec3(.46,.44,.5),away*exp(-max(0.,y-196.)/170.));
-  float q=(y-190.),st=fb(x,y*.35+40./q*9.,700.),s2=fb(x,pow(q,.62)*3.1,260.),s3=pn(x,y*1.1,2600.);L*=.8+.24*st+.17*s2;L+=vec3(.16,.08,.03)*smoothstep(.72,.98,s3)*smoothstep(.45,.75,s2)*.5;
+  float q=max(y-190.,2.),st=fb(x,y*.35+40./q*9.,700.),s2=fb(x,pow(q,.62)*3.1,260.),s3=pn(x,y*1.1,2600.);L*=.8+.24*st+.17*s2;L+=vec3(.16,.08,.03)*smoothstep(.72,.98,s3)*smoothstep(.45,.75,s2)*.5;
   L=mix(L,L*.62,wet*.8);c=mix(c,L,g);c+=vec3(.5,.52,.48)*(1.-g)*smoothstep(ed-2.4,ed-.4,y)*smoothstep(200.,240.,sh)*(.25+.5*pn(x,T*.5,900.));
-  o=vec4(c,1.);}
+  o=vec4(clamp(c,0.,1.),1.);}
 `.replace('HZ0','194.'));
 var SV='in vec2 aP;in vec2 aU;in float aC;out vec2 u;out float s;out vec2 w;uniform vec4 uV;uniform float uO;void main(){u=aU;s=aC;w=aP;vec2 c=(aP+vec2(uO,0.)-uV.xy)/uV.zw;gl_Position=vec4(c.x*2.-1.,1.-c.y*2.,0.,1.);}';
 var sp=prog(SV,NOISE+`in vec2 u;in float s;in vec2 w;out vec4 o;uniform sampler2D tx;uniform float uR,T;uniform vec4 uB;
@@ -298,12 +298,12 @@ float f3(vec2 q){return vn(q,999.)*.6+vn(q*2.3+4.,999.)*.28+vn(q*5.1,999.)*.12;}
 void main(){ // one boulder, grown from noise
  vec2 q=p*1.25;float sh=exp(-pow(length((p-vec2(.12,.52))*vec2(1.,3.2)),4.)*1.6)*.75;float an=atan(q.y,q.x),r=length(q);
  float R=.72+.34*(f3(vec2(cos(an),sin(an))*1.3+20.+uK.w*7.)-.5)*1.6;R=mix(R,min(R,.5/max(.05,sin(an))),step(0.,q.y)*.8);
- float e=fwidth(r)*1.2,a=smoothstep(R+e,R-e,r);vec2 g=q*1.6+uK.w*11.;float h=f3(g),hx=f3(g+vec2(.06,0.))-h,hy=f3(g+vec2(0.,.06))-h;float z=sqrt(max(0.,1.-pow(r/R,2.)));
+ float e=fwidth(r)*1.2,a=(1.-smoothstep(R-e,R+e,r));vec2 g=q*1.6+uK.w*11.;float h=f3(g),hx=f3(g+vec2(.06,0.))-h,hy=f3(g+vec2(0.,.06))-h;float z=sqrt(max(0.,1.-sq(r/R)));
  vec3 n=normalize(vec3(q/R-vec2(hx,hy)*9.,z+.25));float l=clamp(dot(n,normalize(vec3(-.45,-.7,.35))),0.,1.);
  vec3 c=uC.rgb*(.16+1.05*l)*(.75+.5*h);c=mix(c,vec3(.05,.035,.03),smoothstep(.15,.5,p.y)*.7);
  float A=max(a,sh*(1.-a));o=vec4(mix(vec3(.03,.02,.018),c,a)*A,A);}`);
 var fin=prog(QV,NOISE+`in vec2 w;out vec4 o;void main(){ // canvas weave and grain, which stay with the frame
- vec2 p=w;float px=fwidth(p.x),wv=smoothstep(1.1,.6,px);float weave=wv*(step(.5,fract(p.x/2.4))-.5)*.022-wv*(step(.5,fract(p.y/2.4))-.5)*.026;float g=(h2(floor(p/max(px,.6))+.5)-.5)*.05+(vn(p*.9,9999.)-.5)*.05;
+ vec2 p=w;float px=fwidth(p.x),wv=(1.-smoothstep(.6,1.1,px));float weave=wv*(step(.5,fract(p.x/2.4))-.5)*.022-wv*(step(.5,fract(p.y/2.4))-.5)*.026;float g=(h2(floor(p/max(px,.6))+.5)-.5)*.05+(vn(p*.9,9999.)-.5)*.05;
  vec2 e=min(p,vec2(1165.,843.)-p);float v=1.-.28*exp(-min(e.x,e.y)/9.);o=vec4(vec3(.5*v*(1.+weave*2.+g*2.)),1.);}`);
 var quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
 var vq=gl.createVertexArray();gl.bindVertexArray(vq);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
