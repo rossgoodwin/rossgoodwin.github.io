@@ -252,13 +252,36 @@ function glInit(){
   gl.uniform1i(GL.P,0);gl.uniform1i(GL.M,1);gl.uniform1i(GL.E,2);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);return true;
 }
 function glDraw(ox,oy,z,soft_){ // ox, oy, z in device pixels
-  if(!gl||gl.isContextLost())return;var w=gl.canvas.width,h=gl.canvas.height;gl.viewport(0,0,w,h);gl.clearColor(.07,.059,.055,1);gl.clear(gl.COLOR_BUFFER_BIT);
+  if(FB){flatDraw(ox,oy,z,soft_);return}if(!gl||gl.isContextLost())return;var w=gl.canvas.width,h=gl.canvas.height;gl.viewport(0,0,w,h);gl.clearColor(.07,.059,.055,1);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,GL.tm);if(GL.rev){gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,RW,RH,gl.LUMINANCE,gl.UNSIGNED_BYTE,revB);GL.rev=false}
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,GL.te);if(dirty){gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,W,H,gl.LUMINANCE,gl.UNSIGNED_BYTE,eraB);dirty=false}
   gl.activeTexture(gl.TEXTURE0);gl.uniform4f(GL.V,ox/w,oy/h,z/w,z/h);gl.uniform1f(GL.soft,soft_);gl.uniform1f(GL.mag,z>GL.ps[0]/W?1:0);
   gl.disable(gl.BLEND);gl.bindTexture(gl.TEXTURE_2D,GL.tp);gl.uniform2f(GL.S,GL.ps[0],GL.ps[1]);gl.uniform4f(GL.B,0,0,1,1);gl.uniform4f(GL.R,0,0,W,H);gl.uniform4f(GL.U,0,0,1,1);gl.uniform1f(GL.patch_,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   gl.enable(gl.BLEND);gl.bindTexture(gl.TEXTURE_2D,GL.tu);var aw=IMG.under.width,ah=IMG.under.height;gl.uniform2f(GL.S,aw,ah);gl.uniform1f(GL.patch_,1);
   D.under.forEach(function(u){gl.uniform4f(GL.R,u[0],u[1],u[2],u[3]);gl.uniform4f(GL.U,u[4]/aw,u[5]/ah,u[6]/aw,u[7]/ah);gl.uniform4f(GL.B,(u[4]+.5)/aw,(u[5]+.5)/ah,(u[4]+u[6]-.5)/aw,(u[5]+u[7]-.5)/ah);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
+}
+
+/* the same picture without WebGL: a smaller composite, redrawn only when something in it changes */
+var FB=null;
+function flatInit(){
+  var w=1920,h=1400,g=$('paint').getContext('2d');if(!g)return false;
+  FB={w:w,h:h,g:g,k:w/W,out:mk(w,h),tmp:mk(w,h),gray:mk(w,h),rm:mk(RW,RH),em:mk(W,H),t:0};
+  var q=FB.gray.getContext('2d');q.drawImage(IMG.painting,0,0,w,h);FB.ri=FB.rm.getContext('2d').createImageData(RW,RH);FB.ei=FB.em.getContext('2d').createImageData(W,H);
+  return true;
+}
+function flatCompose(){
+  var o=FB.out.getContext('2d'),t=FB.tmp.getContext('2d'),w=FB.w,h=FB.h,k=FB.k,i;
+  for(i=0;i<eraB.length;i++)FB.ei.data[i*4+3]=eraB[i];FB.em.getContext('2d').putImageData(FB.ei,0,0);
+  for(i=0;i<revB.length;i++)FB.ri.data[i*4+3]=255-revB[i];FB.rm.getContext('2d').putImageData(FB.ri,0,0);
+  o.globalCompositeOperation='source-over';o.globalAlpha=1;o.drawImage(FB.gray,0,0);
+  t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.drawImage(FB.em,0,0,w,h);t.globalCompositeOperation='source-in';
+  var s=mk(w,h),sg=s.getContext('2d');D.under.forEach(function(u){sg.drawImage(IMG.under,u[4],u[5],u[6],u[7],u[0]*k,u[1]*k,(u[2]-u[0])*k,(u[3]-u[1])*k)});t.drawImage(s,0,0);o.drawImage(FB.tmp,0,0);
+  t.globalCompositeOperation='source-over';t.clearRect(0,0,w,h);t.drawImage(FB.out,0,0);t.globalCompositeOperation='saturation';t.globalAlpha=.9;t.fillStyle='#808080';t.fillRect(0,0,w,h);t.globalAlpha=1;
+  t.globalCompositeOperation='destination-in';t.imageSmoothingEnabled=true;t.drawImage(FB.rm,0,0,w,h);o.drawImage(FB.tmp,0,0);
+}
+function flatDraw(ox,oy,z,soft_){
+  var g=FB.g,c=g.canvas;if((dirty||GL.rev)&&performance.now()-FB.t>90){FB.t=performance.now();dirty=GL.rev=false;flatCompose()}
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#120f0e';g.fillRect(0,0,c.width,c.height);g.setTransform(z,0,0,z,ox,oy);g.imageSmoothingQuality='high';g.drawImage(FB.out,0,0,W,H);if(soft_){g.fillStyle='rgba(96,168,196,'+soft_+')';g.fillRect(0,0,W,H)}
 }
 
 /* ---------- things that move, painted in oils too ---------- */
@@ -315,7 +338,7 @@ function drawSword(g){
   else{var q=me.ang+(me.face>=0?Math.PI+.5:-.5);handAt(g,x+n[0]*2,y+n[1]*2,q,14,1.7,'#1d1211','rgba(255,238,184,.9)',.15)}
 }
 function drawFly(g){
-  var fl=flyB.flash>0;g.save();g.translate(fly.x,fly.y);g.scale(fly.face,1);var b=Math.sin(T*(soft>0?7:70));
+  var fl=flyB.flash>0;g.save();g.translate(fly.x,fly.y);g.scale((fly.face<0?-1:1)*Math.max(.55,Math.abs(fly.face)),1);var b=Math.sin(T*(soft>0?7:70));
   g.fillStyle='rgba(222,230,226,.5)';g.strokeStyle='rgba(40,50,70,.55)';g.lineWidth=.35;[[-1,-.95],[1.5,-.45]].forEach(function(w,i){g.save();g.translate(w[0],-2);g.rotate(w[1]+b*(i?.34:.46));g.beginPath();g.ellipse(0,-7.5,2.6,7.6,0,0,TAU);g.fill();g.stroke();g.restore()});
   if(fl)g.scale(1.14,1.14);sprite(g,'fly',46);g.restore();
 }
@@ -904,7 +927,7 @@ function frame(now){
 }
 function load(n){return new Promise(function(ok,no){var i=new Image();i.onload=function(){IMG[n]=i;(i.decode?i.decode().catch(function(){}):Promise.resolve()).then(ok)};i.onerror=no;i.src=n+'.webp?v=2'})}
 Promise.all(['painting','under','sprites'].map(load)).then(function(){
-  seeds();seedsXY=STRAYS.map(function(s){return s.home0});unpack();if(!glInit())throw new Error('no webgl');
+  seeds();seedsXY=STRAYS.map(function(s){return s.home0});unpack();if(!glInit()&&!flatInit())throw new Error('no webgl');
   $('paint').addEventListener('webglcontextlost',function(e){e.preventDefault()});$('paint').addEventListener('webglcontextrestored',function(){glInit();dirty=GL.rev=true});
   MEM.forEach(function(m,i){var li=document.createElement('li'),c=mk(176,132),d=document.createElement('div'),b=document.createElement('b');li.id='m'+i;li.hidden=true;c.getContext('2d').drawImage(IMG.painting,clamp(m.v[0]-22,0,W-44)*PS,clamp(m.v[1]-16,0,H-33)*PS,44*PS,33*PS,0,0,176,132);b.textContent=m.t;d.appendChild(b);d.appendChild(document.createTextNode(m.x));li.appendChild(c);li.appendChild(d);$('mems').appendChild(li)});
   setTimeout(function(){
