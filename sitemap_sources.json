@@ -55,6 +55,7 @@
   "fortress-chess-club/*.ics",
   "icons/*",
   "persistence/paint.py",
+  "persistence/paint_behind.py",
   "persistence/scene.js",
   "persistence/layers/*",
   "persistence/painting.webp",
