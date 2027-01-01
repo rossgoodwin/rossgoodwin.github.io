@@ -55,6 +55,8 @@
   "fortress-chess-club/*.ics",
   "icons/*",
   "persistence/paint.py",
+  "persistence/scene.js",
+  "persistence/layers/*",
   "persistence/painting.webp",
   "persistence/share.jpg"
  ],
@@ -349,7 +351,7 @@
    "title": "Persistence",
    "section": "projects",
    "year": 2027,
-   "desc": "After Salvador Dalí, The Persistence of Memory, 1931. The soft watches keep your local time."
+   "desc": "After Salvador Dalí, The Persistence of Memory, 1931. The soft watches keep your local time and move in the wind, in a landscape that runs all the way around you."
   },
   "fortress-chess-club/index.html": {
    "title": "Fortress Chess Club",
