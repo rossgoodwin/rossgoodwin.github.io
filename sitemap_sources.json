@@ -53,7 +53,10 @@
   "OPPC/*",
   "600SE/*",
   "fortress-chess-club/*.ics",
-  "icons/*"
+  "icons/*",
+  "persistence/paint.py",
+  "persistence/painting.webp",
+  "persistence/share.jpg"
  ],
  "labels": {
   "pacifist.pdf": {
@@ -341,6 +344,12 @@
    "year": 2026,
    "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version.",
    "xml_desc": true
+  },
+  "persistence/index.html": {
+   "title": "Persistence",
+   "section": "projects",
+   "year": 2027,
+   "desc": "After Salvador Dalí, The Persistence of Memory, 1931. The soft watches keep your local time."
   },
   "fortress-chess-club/index.html": {
    "title": "Fortress Chess Club",
