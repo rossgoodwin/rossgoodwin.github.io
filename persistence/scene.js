@@ -16,28 +16,34 @@ function ss(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
 /* ---------- WIND ----------
    Mean flow plus turbulence with a von Karman energy spectrum, carried past at the mean speed
    (Taylor's frozen turbulence), sheared by a logarithmic profile near the ground. Meters per second. */
-var wind={U:3.1,dir:rr(-.5,.5),t:rr(0,1e4),modes:[]};
+var wind={U:2.4,dir:rr(-.5,.5),t:rr(0,500),ax:0,az:0,cloud:0,g:.1,gt:.1,left:rr(2,4),rate:.8,modes:[]};
 (function(){
-  var sigma=1.5,L=9,N=30;
+  var sigma=.62,L=9,N=22;
   for(var i=0;i<N;i++){
-    var k0=.08*Math.pow(160,i/N),k1=.08*Math.pow(160,(i+1)/N),k=rr(k0,k1),
+    var k0=.08*Math.pow(36,i/N),k1=.08*Math.pow(36,(i+1)/N),k=rr(k0,k1),
         E=sigma*sigma*L*.47*Math.pow(1+1.8*Math.pow(k*L,2),-5/6)*3,a=Math.sqrt(2*E*(k1-k0)),th=rr(0,TAU),e=rr(0,TAU);
-    wind.modes.push({kx:k*Math.cos(th),ky:k*Math.sin(th)*.6,kz:k*Math.sin(th)*.8,w:k*rr(.15,.4),p:rr(0,TAU),ax:a*Math.cos(e)*.8,ay:a*Math.sin(e*2+1)*.35,az:a*Math.sin(e)});
+    wind.modes.push({kx:k*Math.cos(th),ky:k*Math.sin(th)*.6,kz:k*Math.sin(th)*.8,w:k*rr(.1,.25),p:rr(0,TAU),ax:a*Math.cos(e)*.8,ay:a*Math.sin(e*2+1)*.35,az:a*Math.sin(e)});
   }
 })();
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches?.25:1;
 function windStep(dt){ // slow wander of the mean wind, an Ornstein-Uhlenbeck process
   wind.t+=dt;
-  wind.U+=(4.1-wind.U)*dt/11+1.25*Math.sqrt(2*dt/11)*gauss();wind.U=clamp(wind.U,.6,7.5);
-  wind.dir+=(0-wind.dir)*dt/25+.95*Math.sqrt(2*dt/25)*gauss();
+  wind.U+=(2.4-wind.U)*dt/16+.45*Math.sqrt(2*dt/16)*gauss();wind.U=clamp(wind.U,1,4);
+  wind.dir+=(0-wind.dir)*dt/40+.6*Math.sqrt(2*dt/40)*gauss();
+  // the weather: small gusts, each with its own strength and length, and stillness between them
+  wind.left-=dt;if(wind.left<=0){
+    if(wind.gt>.12){wind.gt=rr(.02,.09);wind.rate=rr(.35,.6);wind.left=rr(5,13)}
+    else{wind.gt=rr(.45,1)*(R()<.15?1.2:1);wind.rate=rr(.5,1.1);wind.left=rr(2.5,6)}}
+  wind.g1=(wind.g1||.1)+(wind.gt-(wind.g1||.1))*(1-Math.exp(-dt*wind.rate*2));wind.g+=(wind.g1-wind.g)*(1-Math.exp(-dt*wind.rate*2));
+  wind.ax+=wind.U*Math.sin(wind.dir)*dt;wind.az+=wind.U*Math.cos(wind.dir)*dt;wind.cloud+=wind.U*Math.sin(wind.dir)*dt;
 }
 var _w=[0,0,0];
 function windAt(x,y,z){ // x right, y down, z toward you, in painting pixels
   var h=Math.max(.05,(900-y)/PPM),prof=Math.log(1+h/.03)/Math.log(1+1.6/.03),X=x/PPM,Y=y/PPM,Z=z/PPM,
       ux=wind.U*Math.sin(wind.dir)*prof,uz=wind.U*Math.cos(wind.dir)*prof*.8,gx=0,gy=0,gz=0,m=wind.modes,t=wind.t;
-  X-=wind.U*Math.sin(wind.dir)*t;Z-=wind.U*t;
+  X-=wind.ax;Z-=wind.az;
   for(var i=0;i<m.length;i++){var o=m[i],c=Math.cos(o.kx*X+o.ky*Y+o.kz*Z+o.w*t+o.p);gx+=o.ax*c;gy+=o.ay*c;gz+=o.az*c}
-  _w[0]=(ux+gx)*calm;_w[1]=gy*calm;_w[2]=(uz+gz)*calm;return _w;
+  var e=wind.g*calm;_w[0]=(ux+gx)*e;_w[1]=gy*e;_w[2]=(uz+gz)*e;return _w;
 }
 
 /* ---------- SLEEPER ---------- breath: about 13 a minute, each one a little different */
@@ -123,11 +129,11 @@ Cloth.prototype.at=function(X,Y,o){ // where a point of the painted watch is now
 };
 var m1=tf(S.m1,T1),m2=tf(S.m2,T3),m3=tf(S.m3,T2),bk=tf(S.bk,T3);
 var crown1=[136,478],crown3=[654,561],m3c=m3.concat([[595,473]]);
-var c1=new Cloth({box:S.boxes.w1,h:12,rho:1.15,bend:9,damp:.4,zmin:0,inside:function(x,y){return inPoly(m1,x,y)||segDist(m1,x,y)<9||Math.hypot((x-crown1[0])/15,(y-crown1[1])/24)<1},
+var c1=new Cloth({box:S.boxes.w1,h:12,rho:1.15,bend:12,damp:1.3,zmin:0,inside:function(x,y){return inPoly(m1,x,y)||segDist(m1,x,y)<9||Math.hypot((x-crown1[0])/15,(y-crown1[1])/24)<1},
   attach:function(x,y){var d=(x-357.2)+(y-393.6)*.55;return d<-26?0:d<-4?.004*Math.pow((d+26)/22,2):-1}}); // the table's edge: behind it the watch lies still, past it the watch hangs
-var c2=new Cloth({box:S.boxes.w2f,h:10.5,rho:1.05,bend:6,damp:.4,zmin:-3,inside:function(x,y){return inPoly(m2,x,y)||segDist(m2,x,y,true)<7},attach:function(x,y){return y<177?0:-1}});
-var c2b=new Cloth({box:S.boxes.w2b,h:12,rho:1.5,bend:10,damp:.45,zmax:14,inside:function(x,y){return inPoly(bk,x,y)||segDist(bk,x,y)<2||Math.hypot((x-364)/18,(y-314)/16)<1},attach:function(x,y){return y<186?0:-1},heavy:function(x,y){return y>300?2.2:1}});
-var c3=new Cloth({box:S.boxes.w3,h:10.5,rho:1,bend:7,damp:.45,zmin:0,zs:16,move:bodyMove,inside:function(x,y){return inPoly(m3c,x,y)||segDist(m3,x,y,true)<8||Math.hypot((x-crown3[0])/18,(y-crown3[1])/24)<1},
+var c2=new Cloth({box:S.boxes.w2f,h:10.5,rho:1.05,bend:9,damp:1.3,zmin:-3,inside:function(x,y){return inPoly(m2,x,y)||segDist(m2,x,y,true)<7},attach:function(x,y){return y<177?0:-1}});
+var c2b=new Cloth({box:S.boxes.w2b,h:12,rho:1.5,bend:12,damp:1.4,zmax:14,inside:function(x,y){return inPoly(bk,x,y)||segDist(bk,x,y)<2||Math.hypot((x-364)/18,(y-314)/16)<1},attach:function(x,y){return y<186?0:-1},heavy:function(x,y){return y>300?2.2:1}});
+var c3=new Cloth({box:S.boxes.w3,h:10.5,rho:1,bend:9,damp:1.5,zmin:0,zs:16,move:bodyMove,inside:function(x,y){return inPoly(m3c,x,y)||segDist(m3,x,y,true)<8||Math.hypot((x-crown3[0])/18,(y-crown3[1])/24)<1},
   attach:function(x,y){var d=Math.abs((x-610)*.55+(y-505)*.84-2);return d<9&&x<668?0:d<24?.2*(d-8)/16:.22}});
 var cloths=[c2b,c1,c2,c3];
 
@@ -135,7 +141,7 @@ var cloths=[c2b,c1,c2,c3];
 var lash=S.lash.map(function(l){var a=tf([[l[0],l[1]],[l[2],l[3]],[l[4],l[5]]],T2),L=Math.hypot(a[2][0]-a[0][0],a[2][1]-a[0][1]);
   return {a:a[0],c:a[1],b:a[2],L:L,w:TAU*clamp(150/L,2.2,6)*rr(.85,1.15),phi:0,om:0,col:hex(l[6])}});
 function lashStep(dt){lash.forEach(function(l){var W=windAt(l.b[0],l.b[1],0),dx=(l.b[0]-l.a[0])/l.L,dy=(l.b[1]-l.a[1])/l.L,n=-W[0]*dy+W[1]*dx-W[2]*.35;
-  l.om+=(-l.w*l.w*l.phi-2*.09*l.w*l.om+n*Math.abs(n)*1.5*l.w*.25)*dt;l.phi=clamp(l.phi+l.om*dt,-.5,.5)})}
+  l.om+=(-l.w*l.w*l.phi-2*.22*l.w*l.om+n*Math.abs(n)*1.5*l.w*.25)*dt;l.phi=clamp(l.phi+l.om*dt,-.5,.5)})}
 
 /* ---------- ANTS ----------
    A swarm that never leaves the watch. Each ant is a correlated random walker that stops and starts, smells the
@@ -145,22 +151,22 @@ var AM=(function(){var c=Math.cos(-24*Math.PI/180),s=Math.sin(-24*Math.PI/180),k
 var AR=193,PG=40,ph=new Float32Array(PG*PG),ph2=new Float32Array(PG*PG),ants=[];
 function pget(x,y){var i=Math.floor((x+200)/400*PG),j=Math.floor((y+200)/400*PG);return i<0||j<0||i>=PG||j>=PG?0:ph[j*PG+i]}
 (function(){for(var i=0;i<96;i++){var r=Math.sqrt(R())*175,t=rr(0,TAU);
-  ants.push({x:r*Math.cos(t),y:r*Math.sin(t),h:rr(0,TAU),v:0,vt:0,sp:rr(26,62),L:i<9?rr(19,24):rr(9,17),g:R(),go:R()<.6,tm:rr(.2,3),turn:0,an:rr(0,9),busy:0})}})();
+  ants.push({x:r*Math.cos(t),y:r*Math.sin(t),h:rr(0,TAU),v:0,vt:0,sp:rr(15,36),L:i<9?rr(19,24):rr(9,17),g:R(),go:R()<.6,tm:rr(.2,3),turn:0,an:rr(0,9),busy:0})}})();
 function antStep(dt){
   var i,j,a,b;
   for(i=0;i<ants.length;i++){a=ants[i];a.tm-=dt;
-    if(a.tm<=0){a.go=!a.go;a.tm=a.go?-Math.log(1-R())*2.6+.25:-Math.log(1-R())*.8+.1;a.vt=a.go?a.sp*rr(.6,1.5):0;if(!a.go&&R()<.35)a.turn+=rr(-3,3)}
-    a.v+=(a.vt-a.v)*Math.min(1,dt*9);
+    if(a.tm<=0){a.go=!a.go;a.tm=a.go?-Math.log(1-R())*3.4+.5:-Math.log(1-R())*2+.3;a.vt=a.go?a.sp*rr(.6,1.5):0;if(!a.go&&R()<.35)a.turn+=rr(-1.6,1.6)}
+    a.v+=(a.vt-a.v)*Math.min(1,dt*5);
     var s=a.L*1.2,l=pget(a.x+Math.cos(a.h-.6)*s,a.y+Math.sin(a.h-.6)*s),r=pget(a.x+Math.cos(a.h+.6)*s,a.y+Math.sin(a.h+.6)*s);
-    a.turn+=(-a.turn*3.2)*dt+2.6*Math.sqrt(dt)*gauss();
+    a.turn+=(-a.turn*3.2)*dt+1.5*Math.sqrt(dt)*gauss();
     var om=a.turn+2.3*(r-l)/(r+l+.5),d=Math.hypot(a.x,a.y),near=0;
     for(j=0;j<ants.length;j++)if(j!==i){b=ants[j];var dx=b.x-a.x,dy=b.y-a.y,D=Math.hypot(dx,dy),m=(a.L+b.L)*.72;if(D<m*1.25&&D>.01){var fr=Math.cos(a.h)*dx+Math.sin(a.h)*dy,sd=-Math.sin(a.h)*dx+Math.cos(a.h)*dy;
       if(fr>0){om-=(sd>0?1:-1)*4*(1-D/(m*1.25));near=Math.max(near,1-D/(m*1.25))}if(D<m*.62){var pu=(m*.62-D)*.5*Math.min(1,dt*9)/D;a.x-=dx*pu;a.y-=dy*pu}}}
     if(d>AR-22){var out=Math.cos(a.h)*a.x/d+Math.sin(a.h)*a.y/d,side=Math.cos(a.h)*a.y-Math.sin(a.h)*a.x;if(out>-.15)om-=(side>0?1:-1)*(3+11*(d-AR+22)/22)*(.5+out)}
     if(d>70)om-=.9*(d-70)/120*(Math.cos(a.h)*a.y-Math.sin(a.h)*a.x)/d; // a light pull back toward the swarm
-    om=clamp(om,-9,9);a.h+=om*dt*(a.v>3?1:.35);
+    om=clamp(om,-4.5,4.5);a.om=(a.om||0)+(om-(a.om||0))*Math.min(1,dt*7);om=a.om;a.h+=om*dt*(a.v>3?1:.35);
     var V=a.v*(1-.65*near);a.x+=Math.cos(a.h)*V*dt;a.y+=Math.sin(a.h)*V*dt;d=Math.hypot(a.x,a.y);if(d>AR){a.x*=AR/d;a.y*=AR/d}
-    a.V=V;a.g+=dt*(V/(a.L*.95))+Math.abs(om)*dt*.06;a.an+=dt*rr(3,9);
+    a.V=V;a.g+=dt*(V/(a.L*.95))+Math.abs(om)*dt*.06;a.an+=dt*rr(1.5,4.5);
     var I=Math.floor((a.x+200)/400*PG),J=Math.floor((a.y+200)/400*PG);if(I>=0&&J>=0&&I<PG&&J<PG)ph[J*PG+I]+=dt*.9*V/40;
   }
   var ev=Math.exp(-dt/22),di=.9*dt;for(j=1;j<PG-1;j++)for(i=1;i<PG-1;i++){var k=j*PG+i;ph2[k]=Math.min(4,(ph[k]+di*(ph[k-1]+ph[k+1]+ph[k-PG]+ph[k+PG]-4*ph[k]))*ev)}var t=ph;ph=ph2;ph2=t;
@@ -169,23 +175,23 @@ function antStep(dt){
 /* ---------- FLY ----------
    On the watch it grooms, creeps and waits. In the air it flies straight runs joined by body saccades,
    the quick turns real flies make about twice a second, and it drifts with the wind. */
-var fly={m:'sit',hx:603*.3647-2,hy:190*.3647+421,h:2.7,t:rr(6,16),act:'rest',at:1,g:0,x:0,y:0,z:0,vx:0,vy:0,vz:0,hd:0,sac:0,age:0,wing:0,gr:0};
+var fly={m:'sit',hx:603*.3647-2,hy:190*.3647+421,h:2.7,t:rr(18,40),act:'rest',at:1,g:0,x:0,y:0,z:0,vx:0,vy:0,vz:0,hd:0,sac:0,age:0,wing:0,gr:0};
 function flyStep(dt){
   var f=fly,o=[0,0];f.t-=dt;f.gr+=dt;
   if(f.m==='sit'){
     f.at-=dt;if(f.at<=0){f.act=R()<.45?'groom':R()<.5?'walk':'rest';f.at=f.act==='walk'?rr(.15,.7):rr(.6,3.5);if(f.act==='walk')f.h+=rr(-1.4,1.4)}
     if(f.act==='walk'){var nx=f.hx+Math.cos(f.h)*13*dt,ny=f.hy+Math.sin(f.h)*13*dt;if(inPoly(m1,nx,ny)&&segDist(m1,nx,ny)>14){f.hx=nx;f.hy=ny;f.g+=dt*4}else f.h+=2.5*dt*(1+R())}
     c1.at(f.hx,f.hy,o);f.x=o[0];f.y=o[1];f.z=0;
-    var W=windAt(f.x,f.y,0),sp=Math.hypot(W[0],W[1],W[2]);if(f.t<0&&sp<6||sp>9){f.m='air';f.hd=rr(0,TAU);f.vy=-180;f.vz=rr(60,200);f.vx=0;f.age=0;f.sac=.25;f.stay=rr(5,13)}
+    var W=windAt(f.x,f.y,0),sp=Math.hypot(W[0],W[1],W[2]);if(f.t<0&&sp<6||sp>9){f.m='air';f.hd=rr(0,TAU);f.vy=-180;f.vz=rr(60,200);f.vx=0;f.age=0;f.sac=.25;f.stay=rr(4,8)}
   }else{
-    f.age+=dt;f.sac-=dt;if(f.sac<=0){f.sac=-Math.log(1-R())*.45+.12;f.hd+=(R()<.5?-1:1)*rr(.9,2.1);f.cl=rr(-90,80)}
-    var sp2=230,tx=Math.cos(f.hd)*sp2,tz=Math.sin(f.hd)*sp2*.7,ty=f.cl||0,home=[0,0];c1.at(215,490,home);
+    f.age+=dt;f.sac-=dt;if(f.sac<=0){f.sac=-Math.log(1-R())*.7+.3;f.hd+=(R()<.5?-1:1)*rr(.9,2.1);f.cl=rr(-90,80)}
+    var sp2=165,tx=Math.cos(f.hd)*sp2,tz=Math.sin(f.hd)*sp2*.7,ty=f.cl||0,home=[0,0];c1.at(215,490,home);
     var dx=home[0]-f.x,dy=home[1]-f.y,dz=-f.z,D=Math.hypot(dx,dy,dz);
     if(f.age>f.stay||D>620){var k=Math.min(1,(f.age-f.stay)/2+.4),s=Math.min(230,D*2.2+25);tx=tx*(1-k)+dx/D*s*k;ty=ty*(1-k)+dy/D*s*k;tz=tz*(1-k)+dz/D*s*k}
     if(f.y<120)ty+=140;if(f.y>640)ty-=160;if(f.z<8&&f.age<f.stay)tz+=120;if(f.z>420)tz-=200;
     W=windAt(f.x,f.y,f.z);tx+=W[0]*12;tz+=W[2]*8;
-    var q=1-Math.exp(-dt*9);f.vx+=(tx-f.vx)*q;f.vy+=(ty-f.vy)*q;f.vz+=(tz-f.vz)*q;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z=Math.max(0,f.z+f.vz*dt);
-    if(f.age>f.stay&&D<16){f.m='sit';f.hx=215;f.hy=490;f.h=Math.atan2(f.vy,f.vx);f.t=rr(9,32);f.act='rest';f.at=.6}
+    var q=1-Math.exp(-dt*6);f.vx+=(tx-f.vx)*q;f.vy+=(ty-f.vy)*q;f.vz+=(tz-f.vz)*q;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z=Math.max(0,f.z+f.vz*dt);
+    if(f.age>f.stay&&D<16){f.m='sit';f.hx=215;f.hy=490;f.h=Math.atan2(f.vy,f.vx);f.t=rr(30,80);f.act='rest';f.at=.6}
   }
 }
 
@@ -235,7 +241,7 @@ vec3 sky(float x,float y){
   c=mix(c,mix(H(0xf3c46e),H(0xe08f45),smoothstep(.1,.9,r)),back*.95*exp(-r*r*2.6));c+=vec3(.5,.33,.1)*back*exp(-r*r*26.);
   return c;}
 vec3 clouds(float x,float y,vec3 c){ // brushed cirrus, sheared and drifting downwind
-  float d=T*uW.x*1.6+T*1.2,a=fb(x-d,y*.045-T*.003,60.),b=fb(x-d*1.5+300.*a,y*.22+T*.004,150.),f=fb(x-d*.7,y*.5,340.);
+  float d=uW.x*1.6+T*1.2,a=fb(x-d,y*.045-T*.003,60.),b=fb(x-d*1.5+300.*a,y*.22+T*.004,150.),f=fb(x-d*.7,y*.5,340.);
   c*=1.+(f-.5)*.1*smoothstep(1.7,.7,uPx);c=mix(c,c*vec3(1.13,1.08,.98)+.02,smoothstep(.5,.78,a*.6+b*.5)*.55);c=mix(c,c*vec3(.88,.95,1.),smoothstep(.55,.25,b)*.35);return c;}
 float sd(float x,float c){return mod(x-c+3495.,WW)-3495.;}
 float shore(float x){float a=sd(x,582.)+582.;
@@ -392,7 +398,7 @@ function common(p){gl.useProgram(p.p);if(p.u.uV)gl.uniform4f(p.u.uV,view.x,view.
 function sprite(n){var b=B[n],o=off(b[0]+b[2]/2);if(b[0]+o>view.x+VW+60||b[0]+b[2]+o<view.x-60)return;common(sp);gl.uniform1f(sp.u.uO,o);gl.uniform1f(sp.u.uR,n==='cliffs'?1:0);gl.uniform4f(sp.u.uB,b[0],b[1],b[2],b[3]);gl.bindTexture(gl.TEXTURE_2D,tex[n]);gl.bindVertexArray(mesh[n].vao);gl.drawElements(gl.TRIANGLES,mesh[n].c,gl.UNSIGNED_SHORT,0)}
 function clothUp(c){c.finish();var d=c.mesh.d;for(var i=0;i<c.n;i++){var k=i*5;d[k]=c.s[i*2];d[k+1]=c.s[i*2+1];d[k+4]=c.sh[i]}c.mesh.up()}
 function draw(){
-  size();gl.disable(gl.BLEND);common(bg);gl.uniform4f(bg.u.uW,wind.U*Math.sin(wind.dir),0,wind.U*2,wind.dir);gl.uniform1f(bg.u.uPx,VW/cw);gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  size();gl.disable(gl.BLEND);common(bg);gl.uniform4f(bg.u.uW,wind.cloud,0,3.6,.2);gl.uniform1f(bg.u.uPx,VW/cw);gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   sprite('cliffs');
   common(rk);rocks.forEach(function(r){var x=r.x+off(r.x);if(x+r.r*2<view.x||x-r.r*2>view.x+VW)return;gl.uniform4f(rk.u.uK,x,r.y,r.r,r.s);gl.uniform4f(rk.u.uC,r.c[0],r.c[1],r.c[2],1);gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)});
