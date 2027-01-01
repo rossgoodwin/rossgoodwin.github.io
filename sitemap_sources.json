@@ -58,7 +58,9 @@
   "persistence/scene.js",
   "persistence/layers/*",
   "persistence/painting.webp",
-  "persistence/share.jpg"
+  "persistence/share.jpg",
+  "memory/painting.svg",
+  "memory/share.png"
  ],
  "labels": {
   "pacifist.pdf": {
@@ -346,6 +348,12 @@
    "year": 2026,
    "desc": "The rules document Gemini reads before every conversation with Ross Goodwin, as plain text, Rules 0 through 1003. The final version.",
    "xml_desc": true
+  },
+  "memory/index.html": {
+   "title": "Memory",
+   "section": "projects",
+   "year": 2027,
+   "desc": "A search-action game inside Salvador Dalí's The Persistence of Memory, 1931. You play one of the ants, and bring the other 24 home."
   },
   "persistence/index.html": {
    "title": "Persistence",
