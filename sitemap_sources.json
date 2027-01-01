@@ -59,7 +59,9 @@
   "persistence/layers/*",
   "persistence/painting.webp",
   "persistence/share.jpg",
-  "memory/painting.svg",
+  "memory/painting.webp",
+  "memory/under.webp",
+  "memory/sprites.webp",
   "memory/share.png"
  ],
  "labels": {
