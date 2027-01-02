@@ -136,7 +136,6 @@ var c2b=new Cloth({box:S.boxes.w2b,h:12,rho:1.5,bend:12,damp:1.4,zmax:14,inside:
 var c3=new Cloth({box:S.boxes.w3,h:10.5,rho:1,bend:9,damp:1.5,zmin:0,zs:16,move:bodyMove,inside:function(x,y){return inPoly(m3c,x,y)||segDist(m3,x,y,true)<8||Math.hypot((x-crown3[0])/18,(y-crown3[1])/24)<1},
   attach:function(x,y){var d=Math.abs((x-610)*.55+(y-505)*.84-2);return d<9&&x<668?0:d<24?.2*(d-8)/16:.22}});
 var cloths=[c2b,c1,c2,c3];
-var c5=new Cloth({box:[5560,112,360,166],h:14,rho:.8,bend:5,damp:.9,inside:function(){return true},move:function(x,y,o){o[0]=5740+(x-5740)*.75;o[1]=y+(x<5650?0:x<5830?22:-10)},attach:function(x,y){return y<124&&(Math.abs(x-5566)<10||Math.abs(x-5740)<10||Math.abs(x-5914)<10)?0:-1}}); // the cliffs, hung out
 
 /* ---------- EYELASHES ---------- damped cantilevers, each with its own pitch */
 var lash=S.lash.map(function(l){var a=tf([[l[0],l[1]],[l[2],l[3]],[l[4],l[5]]],T2),L=Math.hypot(a[2][0]-a[0][0],a[2][1]-a[0][1]);
@@ -238,7 +237,7 @@ vec3 sky(float x,float y){
   vec3 c=H(0x07688c);c=mix(c,H(0x1380a2),smoothstep(0.,.13,t));c=mix(c,H(0x419fb0),smoothstep(.13,.28,t));c=mix(c,H(0x86b9a6),smoothstep(.28,.42,t));c=mix(c,H(0xbfc893),smoothstep(.42,.56,t));c=mix(c,H(0xdccb88),smoothstep(.56,.72,t));c=mix(c,H(0xe6c68a),smoothstep(.72,.88,t));c=mix(c,H(0xe0cb9b),smoothstep(.88,1.,t));
   if(y<0.)c=mix(c,H(0x043a55),1.-exp(y/420.));
   // behind you: the sun, low behind the mountain whose shadow lies over everything
-  float sx=(mod(x-3800.+3495.,WW)-3495.)/F,sy=(y-96.)/F,r=length(vec2(sx,sy*1.15));
+  float sx=(mod(x-3800.+3495.,WW)-3495.)/F,sy=(y-170.)/F,r=length(vec2(sx,sy*1.15));
   c=mix(c,mix(H(0xf3c46e),H(0xe08f45),smoothstep(.1,.9,r)),back*.95*exp(-r*r*2.6));c+=vec3(.5,.33,.1)*back*exp(-r*r*26.);
   return c;}
 vec3 clouds(float x,float y,vec3 c){ // brushed cirrus, sheared and drifting downwind
@@ -282,7 +281,7 @@ void main(){
   vec3 L=mix(H(0xb06c14),H(0x8a5813),smoothstep(0.,.03,u));L=mix(L,H(0x664612),smoothstep(.03,.09,u));L=mix(L,H(0x533b12),smoothstep(.09,.2,u));L=mix(L,H(0x33240f),smoothstep(.2,.3,u));L=mix(L,H(0x1d150e),smoothstep(.3,.42,u));L=mix(L,H(0x150f0d),smoothstep(.42,.7,u));L=mix(L,H(0x0f0b0b),smoothstep(.7,1.,u));
   L=mix(L,L*vec3(1.15,1.12,1.),.5*exp(-sq((a-690.)/520.)-sq((y-330.)/40.)));L=mix(L,H(0x1b120c),.7*exp(-sq((a-560.)/110.)-sq((y-420.)/95.)));L=mix(L,H(0x130e0c),.8*exp(-sq((a-1120.)/180.)-sq((y-430.)/75.)));
   float away=smoothstep(1500.,2800.,abs(a-582.));L=mix(L,L*vec3(.62,.58,.62),away*exp(-max(0.,y-196.)/170.));
-  L=mix(L,max(L,vec3(.155,.105,.062)*(1.1-.55*u)),away*.85);L+=vec3(.62,.34,.1)*away*exp(-sq(m/(170.+(y-196.)*1.5)))*exp(-max(0.,y-196.)/120.)*.6;
+  L=mix(L,max(L,vec3(.155,.105,.062)*(1.1-.55*u)),away*.85);L+=vec3(.62,.34,.1)*0.*away*exp(-sq(m/(170.+(y-196.)*1.5)))*exp(-max(0.,y-196.)/120.)*.6;
   float q=max(y-190.,2.),st=fb(x,y*.35+40./q*9.,700.),s2=fb(x,pow(q,.62)*3.1,260.),s3=pn(x,y*1.1,2600.);L*=.8+.24*st+.17*s2;L+=vec3(.16,.08,.03)*smoothstep(.72,.98,s3)*smoothstep(.45,.75,s2)*.5;
   L=mix(L,L*.62,wet*.8);c=mix(c,L,g);c+=vec3(.5,.52,.48)*(1.-g)*smoothstep(ed-2.4,ed-.4,y)*smoothstep(200.,240.,sh)*(.25+.5*pn(x,T*.5,900.));
   o=vec4(clamp(c,0.,1.),1.);}
@@ -304,8 +303,8 @@ function Mesh(n,idx){var m=this;m.n=n;m.d=new Float32Array(n*5);m.vao=gl.createV
 Mesh.prototype.up=function(){gl.bindBuffer(gl.ARRAY_BUFFER,this.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,this.d)};
 function gridMesh(b,nx,ny){var id=[],j,i;for(j=0;j<ny;j++)for(i=0;i<nx;i++){var a=j*(nx+1)+i;id.push(a,a+1,a+nx+2,a,a+nx+2,a+nx+1)}var m=new Mesh((nx+1)*(ny+1),id);
   for(j=0;j<=ny;j++)for(i=0;i<=nx;i++){var k=(j*(nx+1)+i)*5;m.d[k]=b[0]+b[2]*i/nx;m.d[k+1]=b[1]+b[3]*j/ny;m.d[k+2]=i/nx;m.d[k+3]=j/ny;m.d[k+4]=1}m.home=m.d.slice();m.up();return m}
-var B=S.boxes,mesh={cliffs:gridMesh(B.cliffs,1,1),table:gridMesh(B.table,1,1),tree:gridMesh(B.tree,1,1),sleeper:gridMesh(B.sleeper,30,20),rock:gridMesh(B.rock,30,20),sun:gridMesh(B.sun,1,1),crutch:gridMesh(B.crutch,1,1)},tex={},left=0;
-[['w1',c1],['w2f',c2],['w2b',c2b],['w3',c3],['drape',c5]].forEach(function(a){var c=a[1],m=new Mesh(c.n,c.tri);for(var i=0;i<c.n;i++){m.d[i*5+2]=(c.hx0[i]-c.b[0])/c.b[2];m.d[i*5+3]=(c.hy0[i]-c.b[1])/c.b[3]}mesh[a[0]]=m;c.mesh=m});
+var B=S.boxes,mesh={cliffs:gridMesh(B.cliffs,1,1),table:gridMesh(B.table,1,1),tree:gridMesh(B.tree,1,1),sleeper:gridMesh(B.sleeper,30,20),pani:gridMesh(B.pani,1,1)},tex={},left=0;
+[['w1',c1],['w2f',c2],['w2b',c2b],['w3',c3]].forEach(function(a){var c=a[1],m=new Mesh(c.n,c.tri);for(var i=0;i<c.n;i++){m.d[i*5+2]=(c.hx0[i]-c.b[0])/c.b[2];m.d[i*5+3]=(c.hy0[i]-c.b[1])/c.b[3]}mesh[a[0]]=m;c.mesh=m});
 gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
 Object.keys(B).forEach(function(n){left++;var im=new Image();im.onload=function(){var t=tex[n]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   var an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);if(!--left)start()};im.src='layers/'+n+'.webp?v=1'});
@@ -318,8 +317,8 @@ var CS=[];for(var i_=0;i_<=14;i_++)CS.push([Math.cos(i_/14*TAU),Math.sin(i_/14*T
 function disc(x,y,a,b,r,c,soft){var k=Math.cos(r),s=Math.sin(r);for(var i=0;i<14;i++){var p=CS[i],q=CS[i+1];vx(x,y,c);vx(x+p[0]*a*k-p[1]*b*s,y+p[0]*a*s+p[1]*b*k,c,soft?0:undefined);vx(x+q[0]*a*k-q[1]*b*s,y+q[0]*a*s+q[1]*b*k,c,soft?0:undefined)}}
 function flush(c){if(!bn)return;gl.useProgram(cp.p);gl.uniform4f(cp.u.uV,view.x,view.y,VW,VH);gl.uniform1f(cp.u.uO,off(c===undefined?320:c));gl.bindVertexArray(bvao);gl.bindBuffer(gl.ARRAY_BUFFER,bb);gl.bufferSubData(gl.ARRAY_BUFFER,0,bv,0,bn*6);gl.drawArrays(gl.TRIANGLES,0,bn);bn=0}
 
-function drawAnts(M0){
-  var M=M0||AM,X=function(x,y){return x*M[0]+y*M[2]+M[4]},Y=function(x,y){return x*M[1]+y*M[3]+M[5]},blk=[.045,.03,.028,1],leg=[.08,.04,.025,.95],sh=[.22,.07,.01,.4];
+function drawAnts(){
+  var M=AM,X=function(x,y){return x*M[0]+y*M[2]+M[4]},Y=function(x,y){return x*M[1]+y*M[3]+M[5]},blk=[.045,.03,.028,1],leg=[.08,.04,.025,.95],sh=[.22,.07,.01,.4];
   function el(a,f,s,l,w,c,soft){ // an ellipse in the ant's own frame, laid on the watch's tilted face
     var ch=Math.cos(a.h),sn=Math.sin(a.h),x0=a.x+ch*f-sn*s,y0=a.y+sn*f+ch*s;for(var i=0;i<14;i++){var p=CS[i],q=CS[i+1],ax=p[0]*l,ay=p[1]*w,bx=q[0]*l,by=q[1]*w;
       var x1=x0+ch*ax-sn*ay,y1=y0+sn*ax+ch*ay,x2=x0+ch*bx-sn*by,y2=y0+sn*bx+ch*by;vx(X(x0,y0),Y(x0,y0),c);vx(X(x1,y1),Y(x1,y1),c,soft?0:undefined);vx(X(x2,y2),Y(x2,y2),c,soft?0:undefined)}}
@@ -378,55 +377,15 @@ function look(dt){
 }
 
 /* ---------- BEHIND YOU ----------
-   Nothing behind you is new. The painting comes back the way a thing does when it is remembered: the wrong size, the wrong
-   substance, in the wrong place. Every texture here is one of the painting's own layers.
-   The sleeper is a mountain, the rock it was taken from, and its long neck needs a crutch. The closed watch is the sun, with the
-   same ants on it. The watch from the table lies flat and is a lake. The tree has grown, and its watch has run down to the ground.
-   The cliffs hang out on crutches. */
+   Port Lligat, where he painted it. The hill behind throws the shadow the painting stands in, with the sun down behind its ridge.
+   The painting's own rules carry on: the land stays hard and bare, what people made has gone soft, terraces are slabs. */
 function seen_(x0,x1){var o=off((x0+x1)/2);return x1+o>view.x-60&&x0+o<view.x+VW+60}
-function sqr(x){return x*x}
-function place(n,b,nx,ny){B[n]=b;return mesh[n]=gridMesh(b,nx||1,ny||1)}
-function crutchAt(n,x,y,base){var k=(base-y)/237;place(n,[x-160*k,y-47*k,220*k,290*k])}
-place('lake',[2010,292,560,118]);
-place('tall',[4700,-150,250,620],2,16);place('tngB',[4803,23,77,384],2,16);place('tngF',[4820,-11,116,470],2,16);
-crutchAt('crR',3857,38,345);crutchAt('crT',4936,44,440);crutchAt('crA',5609,112,352);crutchAt('crB',5740,134,336);crutchAt('crC',5871,102,360);
-B.drape=c5.b;(function(){var d=mesh.drape.d;for(var i=0;i<c5.n;i++){d[i*5+2]=.30+.145*d[i*5+2];d[i*5+3]=.12+.88*d[i*5+3]}})();
-var AM2=[AM[0]*1.5,AM[1]*1.5,AM[2]*1.5,AM[3]*1.5,3800,96];
-// the mountain breathes, five times a minute or so, and the breath is mist
-var far={p:0,T:12,v:0,puff:[]};
-function farStep(dt){far.p+=dt/far.T;if(far.p>=1){far.p-=1;far.T=clamp(12+1.5*gauss(),9,16)}var p=far.p;far.v=p<.42?.5-.5*Math.cos(Math.PI*p/.42):p<.9?.5+.5*Math.cos(Math.PI*(p-.42)/.48):0;
-  if(p>.44&&p<.8&&R()<dt*9)far.puff.push({x:4268+rr(-3,3),y:288,vx:rr(2,8),vy:rr(-12,-6),a:0,L:rr(7,12),r:rr(3,5)});
-  for(var i=far.puff.length;i--;){var q=far.puff[i];q.a+=dt;if(q.a>q.L){far.puff.splice(i,1);continue}var W=windAt(q.x,q.y,0);q.vx+=(W[0]*9+4-q.vx)*dt*.35;q.vy+=(-3.5-q.vy)*dt*.3;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*3.1}}
-function drawRock(){var m=mesh.rock,h=m.home,d=m.d,i;for(i=0;i<m.n;i++){var k=i*5,px=395+(4482-h[k])/1.2,py=380+(h[k+1]+115)/1.2;d[k+1]=h[k+1]-far.v*8*Math.exp(-(sqr(px-708)/16000+sqr(py-455)/7000))}m.up();disc(4110,322,340,34,0,[.02,.012,.012,.5],1);disc(4236,301,95,9,0,[.02,.012,.012,.75],1);flush(4100);sprite('rock');
-  lash.forEach(function(l){var f=function(p){return [4482-1.2*(p[0]-395),-115+1.2*(p[1]-380)]},a=f(l.a),c=f(l.c),b=f(l.b),s=Math.sin(-l.phi),co=Math.cos(l.phi),bx=b[0]-a[0],by=b[1]-a[1],qx=a[0]+bx*co-by*s,qy=a[1]+bx*s+by*co,p=[],w=[];
-    for(var i=0;i<=12;i++){var u=i/12,v=1-u;p.push(v*v*a[0]+2*v*u*c[0]+u*u*qx,v*v*a[1]+2*v*u*c[1]+u*u*qy);w.push(1.9*(1-.72*u))}ribbon(p,w,[.07,.05,.045,1])});
-  far.puff.forEach(function(q){var t=q.a/q.L;disc(q.x,q.y,q.r*1.5,q.r,0,[1,.86,.6,.2*Math.min(1,t*7)*(1-t)],1)});flush(4100)}
-// the tall tree leans in the wind, and what hangs from it swings
-var tw={x:0,v:0};
-function twStep(dt){var W=windAt(4830,120,0);tw.v+=(-5*tw.x-1.1*tw.v+(W[0]+W[2]*.35)*Math.hypot(W[0],W[2])*9)*dt;tw.x=clamp(tw.x+tw.v*dt,-30,30)}
-function bend(n,top,k){var m=mesh[n],h=m.home,d=m.d;for(var i=0;i<m.n;i++){var t=top?1-h[i*5+3]:h[i*5+3];d[i*5]=h[i*5]+tw.x*k*t*t}m.up()}
-// two people, far off. They never move while you watch. Look away, and they are somewhere else
-var SP=[[2760,340],[3000,262],[3300,340],[3480,268],[4600,272],[4570,335],[5200,300],[5330,262],[2900,300]],folk={i:Math.floor(R()*9),was:false,out:0,flip:1};
-function folkStep(dt){var s=SP[folk.i],v=seen_(s[0]-90,s[0]+90);if(v){folk.was=true;folk.out=0}else{folk.out+=dt;if(folk.was&&folk.out>1.2){var n;do n=Math.floor(R()*SP.length);while(n===folk.i);folk.i=n;folk.flip=R()<.5?-1:1;folk.was=false}}}
-function drawFolk(){var s=SP[folk.i],x=s[0],y=s[1];if(!seen_(x-90,x+90))return;var h=(y-HZ)*.74,sl=clamp((x-3800)/900,-1.2,1.2),f=folk.flip,side=x<3800?1:-1,ink=[.07,.045,.045,1],rim_=[1,.72,.36,.95];
-  function man(x,h,kid){ribbon([x,y,x+sl*h*1.1,y+h*.75,x+sl*h*2.1,y+h*1.5],[h*.1,h*.09,h*.05],[.03,.018,.02,.6]);
-    ribbon([x-h*.035,y,x-h*.03,y-h*.28],[h*.028,h*.04],ink);ribbon([x+h*.045,y,x+h*.03,y-h*.28],[h*.028,h*.04],ink);
-    ribbon([x,y-h*.2,x,y-h*.5,x,y-h*.74,x,y-h*.84],[h*.115,h*.08,h*.095,h*.035],ink);disc(x,y-h*.915,h*.056,h*.072,0,ink);
-    if(!kid){disc(x,y-h*.965,h*.115,h*.017,0,ink);ribbon([x,y-h*.965,x,y-h*1.045],[h*.062,h*.055],ink)}
-    ribbon([x+side*h*.1,y-h*.22,x+side*h*.075,y-h*.5,x+side*h*.088,y-h*.74],[h*.012,h*.012,h*.012],rim_);ribbon([x+side*h*.052,y-h*.88,x+side*h*.052,y-h*.95],[h*.01,h*.01],rim_)}
-  man(x,h,0);var k=x+f*h*.36,kh=h*.58;man(k,kh,1);ribbon([x+f*h*.08,y-h*.7,x+f*h*.19,y-h*.46,k-f*kh*.08,y-kh*.72],[h*.022,h*.018,h*.014],ink);
-  var hx=k+f*kh*.44,hr=kh*.27,p=[],w=[];for(var i=0;i<=24;i++){var a=i/24*TAU;p.push(hx+Math.cos(a)*hr,y-hr+Math.sin(a)*hr);w.push(kh*.016)}ribbon(p,w,[.62,.36,.14,1]);ribbon([k+f*kh*.07,y-kh*.7,hx,y-hr*2],[kh*.022,kh*.016],ink);flush(x)}
-function backStep(dt){farStep(dt);twStep(dt);folkStep(dt)}
-function drawBack(){
-  if(seen_(1990,2590))sprite('lake','w1');
-  if(seen_(3600,4490)){sprite('sun');drawAnts(AM2);flush(3800);drawRock();sprite('crR','crutch')}
-  drawFolk();
-  if(seen_(4690,5030)){bend('tall',1,.5);bend('tngB',0,1.6);bend('tngF',0,1.6);sprite('tngB','w2b');sprite('tall','tree');sprite('tngF','w2f');sprite('crT','crutch')}
-  if(seen_(5500,5990)){sprite('crA','crutch');sprite('crB','crutch');sprite('crC','crutch');clothUp(c5);sprite('drape','cliffs')}}
+function backStep(dt){}
+function drawBack(){if(seen_(2500,5100))sprite('pani')}
 
 /* ---------- FRAME LOOP ---------- */
 var last=0,acc=0,T=0,seed=R()*50,H=1/480;
-function sim(dt){windStep(dt);breathStep(dt);lashStep(dt);antStep(dt);flyStep(dt);acc+=dt;var n=Math.min(10,Math.floor(acc/H));acc-=n*H;if(acc>H*4)acc=0;backStep(dt);var hm=seen_(-100,1265),dr=seen_(5500,5980);for(var s=0;s<n;s++){if(hm||T<1)for(var i=0;i<cloths.length;i++)cloths[i].step(H);if(dr)c5.step(H)}wind0=windAt(300,300,0).slice()}
+function sim(dt){windStep(dt);breathStep(dt);lashStep(dt);antStep(dt);flyStep(dt);acc+=dt;var n=Math.min(10,Math.floor(acc/H));acc-=n*H;if(acc>H*4)acc=0;backStep(dt);var hm=seen_(-100,1265);for(var s=0;s<n;s++){if(hm||T<1)for(var i=0;i<cloths.length;i++)cloths[i].step(H)}wind0=windAt(300,300,0).slice()}
 var wind0=[0,0,0],cw=0,ch=0;
 function size(){var d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w!==cw||h!==ch){cv.width=cw=w;cv.height=ch=h;gl.viewport(0,0,w,h)}}
 function common(p){gl.useProgram(p.p);if(p.u.uV)gl.uniform4f(p.u.uV,view.x,view.y,VW,VH);if(p.u.uSeed)gl.uniform1f(p.u.uSeed,Math.floor(seed));if(p.u.T)gl.uniform1f(p.u.T,T)}
@@ -449,6 +408,6 @@ function draw(){
 }
 function fin_(){gl.blendFunc(gl.DST_COLOR,gl.SRC_COLOR);common(fin);gl.uniform4f(fin.u.uV,0,0,VW,VH);gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function loop(t){requestAnimationFrame(loop);var dt=Math.min(.04,(t-last)/1000||.016);last=t;T+=dt;look(dt);sim(dt);draw()}
-function start(){gl.activeTexture(gl.TEXTURE0);for(var i=0;i<60;i++)sim(1/60);for(i=0;i<1400;i++)c5.step(H);document.body.classList.add('live');requestAnimationFrame(loop)}
-if(q.has('debug'))window.PERSIST={cloths:cloths,wind:wind,ants:ants,fly:fly,folk:folk,c5:c5,far:far,view:view,gyro:gyro,sim:sim,draw:draw,orient:orient};
+function start(){gl.activeTexture(gl.TEXTURE0);for(var i=0;i<60;i++)sim(1/60);document.body.classList.add('live');requestAnimationFrame(loop)}
+if(q.has('debug'))window.PERSIST={cloths:cloths,wind:wind,ants:ants,fly:fly,view:view,gyro:gyro,sim:sim,draw:draw,orient:orient};
 })();

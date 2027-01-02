@@ -1,50 +1,69 @@
-# Behind you nothing is new. These are the painting's own layers, come back as other things.
-import numpy as np, math, json, re
-from PIL import Image
-from scipy import ndimage as ndi
-import true as T
-src=open('layers.py').read();src=src[:src.index("import json,sys")]
-def r(a,b,n=1):
-    global src
-    assert src.count(a)==n,(src.count(a),a[:60]);src=src.replace(a,b)
-r("z.append(B(560,660,420,60,'#0a0706',30,.7,-8)+B(250,880,260,50,'#0a0706',30,.8,28)+f'<g mask=","z.append(f'<g mask=")
-r("z.append(rk([","0 and z.append(rk([",3);r("z.append(SHA);","")
-r("y.append(B(215,620,230,180,'#0d0706',20,.85,-24)+B(420,440,50,26,'#150b07',12,.8,20))","y=[]")
-G={};exec(src,G)
+# Behind the viewer at Port Lligat: the hill that throws the painting's shadow, painted by the painting's own rules.
+# Nature stays hard and bare (the hill, pruned olive stumps). What people made goes soft (the hut, the boat). Terraces become slabs.
+import math,random,json
 from playwright.sync_api import sync_playwright
-def shot(body,box,name,k=2):
-    x,y,w,h=box
-    with sync_playwright() as p:
-        b=p.chromium.launch();g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=k)
-        g.set_content(f'<body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {w} {h}" width="{w}" height="{h}" style="display:block"><defs>{"".join(G["defs"])}</defs>{body}</svg>')
-        g.screenshot(path=name,omit_background=True,timeout=170000);b.close()
-    return np.asarray(Image.open(name).convert('RGBA'),float)/255
-tr=lambda t,x:f'<g transform="{t}">{x}</g>'
-def fb(shape,s,seed,an=(1,1),oct=4):
-    r_=np.random.default_rng(seed);H,W=shape;o=np.zeros(shape);a=1;t=0
-    for i in range(oct):
-        g=r_.random((max(2,int(H/(s*an[1]))+2),max(2,int(W/(s*an[0]))+2)));o+=a*np.asarray(Image.fromarray((g*255).astype('uint8')).resize((W,H),Image.BICUBIC),float)/255;t+=a;a*=.5;s=max(1,s/2)
-    return o/t
-# the sleeper, as the rock it was taken from: turned round, and lit from behind
-im=shot(tr(G['T2'],G['SLEEP']),(395,380,665,410),'c_sleeper.png')[:,::-1];a=im[...,3];lum=(im[...,:3]*[.3,.59,.11]).sum(2)
-c=T.ramp(lum*1.05,['#120d0d','#2c2123','#503e39','#75604e','#9c7f5c'])
-yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]];st=np.sin((yy+fb(a.shape,160,5,(4,1))*90+lum*60)*.22)
-c=c*(1+.09*st)[...,None]*(.84+.32*fb(a.shape,7,7,(5,1)))[...,None]
-pit=np.clip(fb(a.shape,5,9)*3-1.9,0,1);c=c*(1-.5*pit)[...,None]
-gy,gx=np.gradient(ndi.gaussian_filter(a,3));up=np.clip(-gy*14,0,1)*a;sunside=np.clip(1.25-xx/a.shape[1]*1.1,.35,1)
-c=c+T.col('#f2a648')*(up*sunside)[...,None]*1.1+T.col('#fff0b0')*(np.clip(-np.gradient(ndi.gaussian_filter(a,1.2))[0]*9,0,1)*a*sunside)[...,None]*.6
-c=c+T.col('#b8642a')*(np.exp(-((xx-140)/330)**2)*np.clip(1-yy/520,0,1))[...,None]*.35
-Image.fromarray((np.dstack([np.clip(c,0,1),a])*255).astype('uint8'),'RGBA').save('L_rock.png')
-# the closed watch, as the sun
-im=shot(tr(G['T1'],G['ORANGE']),(-30,530,260,250),'c_orange.png');a=im[...,3];c=im[...,:3]
-yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]];rr_=np.hypot((xx-256)/170,(yy-248)/130)
-c=c*1.18+(T.col('#ffe48a')-c)*np.clip(.62*(1-rr_),0,1)[...,None];c=c+T.col('#fff6c0')*np.clip(.3-rr_,0,1)[...,None]*1.2
-halo=np.clip(ndi.gaussian_filter(a,26)*1.2,0,1)*(1-a)*.55;A=a+halo;C=(c*a[...,None]+T.col('#ffb84a')*halo[...,None])/np.maximum(A,1e-4)[...,None]
-Image.fromarray((np.dstack([np.clip(C,0,1),np.clip(A,0,1)])*255).astype('uint8'),'RGBA').save('L_sun.png')
-T.crutch()
-for n in ('rock','sun','crutch'):Image.open(f'L_{n}.png').save(f'L_{n}.webp',quality=88,method=6,alpha_quality=92)
-json.dump({'rock':[3780,-77,532,328],'sun':[3658,-96,390,375],'crutch':[5860,60,220,290]},open('true2.json','w'))
-sh=Image.new('RGB',(1340,560),(150,170,150))
-for n,xy,s in (('sun',(0,40),1),('rock',(150,0),.8),('crutch',(1100,100),1)):
-    q=Image.open(f'L_{n}.png');q=q.resize((int(q.width*s/2*1.5) if n=='sun' else int(q.width*s/2),int(q.height*s/2*1.5) if n=='sun' else int(q.height*s/2)),Image.LANCZOS);sh.paste(q,xy,q)
-sh.save('true2.png')
+from PIL import Image
+random.seed(1931);W,Hh,HZ=2600,430,284
+def ridge(x):
+    t=min(x,W-x)/420.;t=max(0,min(1,t));t=t*t*(3-2*t)
+    h=224*math.exp(-((x-1250)/520.)**2)+150*math.exp(-((x-2030)/330.)**2)+72*math.exp(-((x-600)/380.)**2)+5*math.sin(x/47.)+3*math.sin(x/19.+1)
+    return HZ+6-(h+6)*t
+pts=[(x,ridge(x)) for x in range(0,W+1,10)]
+d='M0,%d '%(HZ+8)+' '.join('L%d,%.1f'%p for p in pts)+' L%d,%d Z'%(W,HZ+8)
+o=['<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><defs>'%(W,Hh,W,Hh),
+ '<linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d22"/><stop offset=".6" stop-color="#3a2618"/><stop offset="1" stop-color="#4a3018"/></linearGradient>',
+ '<linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6d0c2"/><stop offset=".55" stop-color="#a9aab0"/><stop offset="1" stop-color="#5d6470"/></linearGradient>',
+ '<linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b0623a"/><stop offset="1" stop-color="#5a2c1c"/></linearGradient>',
+ '<linearGradient id="tr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3a8a4"/><stop offset=".5" stop-color="#7f8582"/><stop offset="1" stop-color="#3f403f"/></linearGradient>',
+ '<linearGradient id="hu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7d6a"/><stop offset="1" stop-color="#1d3330"/></linearGradient>',
+ '<linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2dac2"/><stop offset="1" stop-color="#8d8a80"/></linearGradient>',
+ '<filter id="b1"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="b4"><feGaussianBlur stdDeviation="4"/></filter><filter id="b9"><feGaussianBlur stdDeviation="9"/></filter>',
+ '<clipPath id="hc"><path d="%s"/></clipPath><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".655" stop-color="#fff"/><stop offset=".68" stop-color="#000"/></linearGradient><mask id="hm"><rect width="%d" height="%d" fill="url(#fd)"/></mask></defs>'%(d,W,Hh)]
+def slab(x0,x1,y,tt,h,top,front):
+    o.append('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#0c0606" opacity=".55" filter="url(#b4)"/>'%((x0+x1)/2,y+tt+h+3,(x1-x0)/2+10,5))
+    o.append('<polygon points="%d,%d %d,%d %d,%d %d,%d" fill="%s"/>'%(x0+tt*2.2,y,x1-tt*2.2,y,x1,y+tt,x0,y+tt,top))
+    o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/><rect x="%d" y="%d" width="%d" height="1.2" fill="#ffe0a8" opacity=".35"/>'%(x0,y+tt,x1-x0,h,front,x0,y+tt,x1-x0))
+def stump(x,y,s,f):
+    p=lambda a,b:'%.1f,%.1f'%(x+f*a*s,y-b*s)
+    o.append('<ellipse cx="%d" cy="%d" rx="%d" ry="%d" fill="#0c0606" opacity=".5" filter="url(#b1)"/>'%(x+f*6*s,y+1,22*s,3*s))
+    o.append('<polygon points="%s %s %s %s" fill="#6e7471"/>'%(p(2,56),p(108,84),p(110,80),p(5,70)))
+    o.append('<polygon points="%s %s %s" fill="#6e7471"/>'%(p(60,70),p(84,96),p(64,74)))
+    o.append('<path d="M%s C%s %s %s L%s C%s %s %s C%s %s %s Z" fill="url(#tr)"/>'%(p(-13,0),p(-5,8),p(-8,40),p(-6,62),p(-4,98),p(0,101),p(5,101),p(8,97),p(5,60),p(6,10),p(14,0)))
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#3a2a22"/>'%(x+f*2*s,y-99*s,6.2*s,2.6*s))
+slab(300,1010,292,5,9,'#2f6a92','#16283a');slab(1400,2330,312,12,24,'#8a5f2c','#3a2412');stump(540,296,.42,1);stump(2170,321,.7,-1)
+slab(640,1330,338,18,36,'#94662e','#3f2713')
+o.append('<g transform="translate(1010,352) scale(1.7) translate(-1010,-333)">')
+o.append('<path d="M1058,262 C1040,270 1034,298 1044,314 C1052,322 1062,308 1064,286 Z" fill="#14231f"/>')
+stump(1010,333,1.1,1)
+o.append('<path d="M1096,250 C1140,238 1168,275 1162,345" fill="none" stroke="#7d6038" stroke-width="3" stroke-linecap="round"/>')
+o.append('<path d="M1118,247 C1150,252 1164,292 1162,340 C1150,330 1138,306 1132,284 C1128,266 1124,256 1118,247 Z" fill="url(#sl)"/>')
+o.append('<path d="M1056,258 C1066,240 1106,238 1116,254 C1126,280 1128,312 1110,334 C1104,342 1098,346 1096,352 C1094,342 1090,330 1088,316 C1084,292 1080,272 1056,258 Z" fill="url(#hu)"/>')
+o.append('<path d="M1058,258 C1068,243 1104,241 1113,256 C1122,280 1124,310 1108,331" fill="none" stroke="#e0d8c2" stroke-width="2.6" stroke-linecap="round"/>')
+o.append('<path d="M1066,259 C1076,250 1098,249 1106,259 C1112,280 1112,300 1104,318 C1096,300 1090,276 1066,259 Z" fill="#9a6c28"/>')
+for k in range(4):o.append('<path d="M%d,%d q9,-5 %d,1" fill="none" stroke="#d9c9a0" stroke-width="3"/>'%(1076+k*6,262+k*12,28-k*5))
+o.append('<path d="M1096,352 C1092,356 1086,356 1084,350" fill="none" stroke="#1d3330" stroke-width="3" stroke-linecap="round"/>')
+o.append('<path d="M1070,252 C1050,262 1046,300 1052,338" fill="none" stroke="#8a6a40" stroke-width="2" stroke-linecap="round"/><path d="M1049,322 C1046,332 1050,344 1054,346 C1056,338 1055,328 1052,322 Z" fill="#8a6a40"/>')
+o.append('</g><g transform="translate(1763,325) scale(1.8) translate(-1763,-309)">')
+o.append('<ellipse cx="1800" cy="352" rx="40" ry="5" fill="#0c0606" opacity=".6" filter="url(#b4)"/>')
+o.append('<path d="M1700,308 L1700,270 C1700,263 1712,259 1732,259 C1762,259 1792,263 1802,277 C1814,294 1810,320 1804,338 C1800,352 1780,356 1772,344 C1766,332 1770,318 1763,309 Z" fill="url(#wl)"/>')
+o.append('<path d="M1692,270 C1714,249 1772,249 1805,274 C1814,284 1817,298 1812,310 C1804,292 1792,281 1771,273 C1746,265 1716,265 1694,275 Z" fill="url(#rf)" opacity="0"/>')
+o.append('<path d="M1698,270 C1700,262 1712,258 1732,258 C1762,258 1793,262 1803,277 C1812,290 1812,304 1809,316" fill="none" stroke="#9c5232" stroke-width="3.2" stroke-linecap="round"/>')
+o.append('<path d="M1700,308 L1700,270 L1708,266 L1708,303 Z" fill="#5d6470" opacity=".55"/>')
+o.append('<path d="M1790,278 C1806,296 1802,322 1796,340 C1792,348 1782,350 1776,344 C1790,330 1794,300 1780,276 Z" fill="#3c4250" opacity=".45" filter="url(#b1)"/>')
+o.append('<path d="M1712,264 C1740,261 1776,264 1794,276" fill="none" stroke="#fff6e0" stroke-width="1.6" opacity=".6" filter="url(#b1)"/>')
+pass
+o.append('<path d="M1712,308 L1712,286 C1712,280 1726,280 1726,286 L1727,308 Z" fill="#1a1210"/>')
+o.append('<path d="M1776,290 C1785,289 1790,300 1788,320 C1784,326 1777,320 1777,306 Z" fill="#1c1a20"/>')
+o.append('<path d="M1740,284 h9 v10 h-9 Z" fill="#1c1a20"/></g>')
+o.append('</svg>');svg=''.join(o);open('pani.svg','w').write(svg)
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':Hh},device_scale_factor=1.5);g.set_content('<body style="margin:0;background:transparent">'+svg);g.screenshot(path='L_pani.png',omit_background=True);b.close()
+import numpy as np
+from PIL import ImageFilter
+c=Image.open('L_cliffs.png').convert('RGBA');c=c.crop((0,0,c.width,int(c.height*.6))).transpose(Image.FLIP_LEFT_RIGHT).resize((3900,int(3900*c.height*.6/c.width*1.25)),Image.LANCZOS)
+a=np.asarray(c).astype(float)/255;l=(a[...,:3]*[.3,.59,.11]).sum(2,keepdims=True);rgb=(l*.75+a[...,:3]*.25);rgb=rgb*np.array([.62,.44,.36])*.95+np.array([.05,.03,.035])
+al=a[...,3];up=np.roll(al,5,0);up[:5]=0;rimm=np.clip(al-up,0,1)[...,None];rgb=rgb*(1-rimm*.8)+np.array([1,.78,.45])*rimm*.8
+hh=al.shape[0];fade=np.clip((hh-np.arange(hh))/18.,0,1)[:,None];al=al*fade
+hill=Image.fromarray((np.dstack([np.clip(rgb,0,1),al])*255).astype('uint8'),'RGBA')
+fg=Image.open('L_pani.png').convert('RGBA');base=Image.new('RGBA',fg.size,(0,0,0,0));base.paste(hill,(0,int(296*1.5)-hill.height));base.alpha_composite(fg);base.save('L_pani.png');base.save('L_pani.webp',quality=90,method=6);print(hill.size)
+a=json.load(open('scene.json'));a['boxes']['pani']=[2500,-90,W,Hh];json.dump(a,open('scene6.json','w'))

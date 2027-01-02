@@ -56,7 +56,6 @@
   "icons/*",
   "persistence/paint.py",
   "persistence/paint_behind.py",
-  "persistence/paint_relief.py",
   "persistence/scene.js",
   "persistence/layers/*",
   "persistence/painting.webp",
